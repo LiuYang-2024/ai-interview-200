@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>AI 应用工程师 · 面试 200 题</title>
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf6;--ink:#192e30;--green:#006553;--soft:#e7f1eb;--muted:#536865;--line:#d5dfda;--gold:#a65a05;--card:#fff;--size:17px}
+@media(prefers-color-scheme:dark){:root{--paper:#121d1b;--ink:#eff7f3;--green:#8edec2;--soft:#203b33;--muted:#b2c5be;--line:#39514a;--gold:#ffd284;--card:#192824}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:var(--size)/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:750px;margin:auto;padding:0 clamp(14px,4.4vw,30px) 90px;overflow-wrap:anywhere}
+header,.bar,.actions,summary,.switch,.finder,.menus{display:flex;align-items:center}
+header,.actions{justify-content:space-between}
+header{padding:24px 0 13px}
+header small{color:var(--green);font-size:14px;font-weight:600}
+h1{margin:0;font-size:27px;line-height:1.4;letter-spacing:-.6px}
+h2{font-size:16px;color:var(--green);margin:24px 0 0;line-height:1.6;padding-bottom:10px;border-bottom:2px solid var(--green)}
+h2 span{font-size:13px;color:var(--muted);font-weight:500;margin-right:12px}
+h3{color:var(--green);font-size:16px}
+button,input,select{min-width:0;min-height:44px;background:transparent;color:inherit;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer}
+button,select{white-space:nowrap;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+option{color:var(--ink);background:var(--paper)}
+nav{position:sticky;top:0;z-index:2;background:var(--paper);padding:7px 0 10px;border-bottom:1px solid var(--line)}
+.menus,.finder{gap:7px}
+.menus button{border:0;padding:4px 7px;font-size:16px;font-weight:650;flex:1}
+.menus button:first-child{flex:.65}
+.menus button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rating{position:relative;min-width:93px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;min-height:44px;font-size:14px;font-weight:600;gap:3px}
+.rating:focus-within{outline:2px solid var(--green)}
+.rating select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.rating b,.number span{color:var(--gold)}
+.rating.active{color:var(--green);background:var(--soft);border-color:var(--green)}
+.rating::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0}
+.finder{margin-top:9px}
+input{flex:1;cursor:text;font-size:16px;background:var(--card);padding:7px 11px}
+input::placeholder{color:var(--muted)}
+#chapter{max-width:36%;width:124px;text-overflow:ellipsis}
+.actions{font-size:13px;color:var(--muted);gap:6px;flex-wrap:wrap;margin:4px 0}
+.actions button{color:var(--green);font-weight:600;border:0;font-size:14px;padding:5px 0}
+.actions button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+.bar{gap:14px}
+.note{color:var(--muted);font-size:14px;margin:8px 0 10px}
+.question{border-bottom:1px solid var(--line);scroll-margin-top:126px}
+summary{cursor:pointer;align-items:flex-start;list-style:none;line-height:1.58;padding:18px 0;font-weight:600;gap:9px}
+summary::-webkit-details-marker{display:none}
+summary span:nth-child(2){flex:1}
+.number{font:600 14px/1.6 ui-monospace,monospace;color:var(--muted);flex:0 0 25px;margin-top:2px}
+.number span{display:block;line-height:1.1}
+summary i{width:9px;height:9px;flex-shrink:0;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:7px 4px 0 0}
+details[open] i{transform:rotate(225deg);margin-top:12px}
+.answer{padding:0 0 18px 0}
+.cue{color:var(--green);font-size:.93em;font-weight:650;margin:0 0 12px;border-left:3px solid var(--green);padding-left:11px;line-height:1.55}
+.switch{gap:21px;border-bottom:1px solid var(--line);margin:0 0 12px}
+.switch button{padding:4px 1px;border:0;border-radius:0;color:var(--muted);font-size:16px}
+.switch button[aria-pressed=true]{color:var(--green);font-weight:700;box-shadow:inset 0 -3px var(--green)}
+p{margin:0 0 .8em}p:last-child{margin-bottom:0}
+.short,.pro{line-height:1.82}
+aside{background:var(--soft);border-radius:12px;padding:14px 15px;margin:16px 0 3px;font-size:.94em}
+aside b{display:block;color:var(--green);margin-bottom:5px;line-height:1.55}
+pre{white-space:pre-wrap;font:14px/1.65 Consolas,monospace;padding:12px;background:var(--soft);border-radius:10px}
+a{color:var(--green);text-underline-offset:3px}
+#up{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:16px;width:44px;border-radius:24px;font-size:20px;background:var(--ink);color:var(--paper);z-index:3}
+#nothing{padding:35px 0;text-align:center;color:var(--muted)}
+.switch,.actions,nav,#font{display:none}
+.ready .switch,.ready .actions{display:flex}
+.ready nav,.ready #font{display:block}
+.ready .pro h3,.ready .question:not(.expert) .pro,.ready .expert .short,.ready .recite:not(.revealed) .short,.ready .recite:not(.revealed) .pro,.ready .recite:not(.revealed) aside{display:none}
+.recite:not(.revealed) .switch{margin:0;border:0}
+.recite:not(.revealed) .switch button{box-shadow:none;color:var(--green);font-size:15px;padding:5px 10px;border:1px solid var(--line);border-radius:9px}
+[hidden]{display:none!important}
+@media(max-width:370px){.menus,.finder{gap:4px}.menus button{font-size:14px;padding:4px 2px}.rating{min-width:81px;font-size:13px}.bar{gap:9px}.actions button{font-size:13px}.actions{font-size:12px}.switch{gap:14px}#chapter{padding:6px;width:95px}}
+</style>
+</head>
+<body>
+<header><div><small>AI 应用工程师</small><h1>面试 200 题</h1></div><button id="font" aria-label="切换字号">Aa</button></header>
+<nav aria-label="筛选题目">
+<div class="menus">
+<button data-mode="all" aria-pressed="true">全部</button>
+<button data-mode="0" aria-pressed="false">八股文</button>
+<button data-mode="1" aria-pressed="false">项目问题</button>
+<label class="rating"><b id="mark">★</b><span id="ratingLabel">星标</span><select id="rating" aria-label="星标筛选"><option value="all">全部题目</option><option value="1">★ 星标</option><option value="0">☆ 非星标</option></select></label>
+</div>
+<div class="finder"><input type="search" id="search" placeholder="搜题号、关键词或答案" aria-label="搜索题号、题目和答案"><select id="chapter" aria-label="按章节筛选"><option value="">全部章节</option></select></div>
+</nav>
+<div class="actions"><span id="total" aria-live="polite"></span><div class="bar"><button id="recall" aria-pressed="false">只看关键词</button><button id="expand">全部展开</button></div></div>
+<noscript>当前预览可点击题目查看两版答案。请用浏览器打开以使用搜索和筛选。</noscript>
+<p id="note" class="note">项目题以企业制度助手为例。分工、故障和数字均为示范，请按真实经历替换。</p>
+<main><section data-type="0" id="s0-0"><h2><span>八股文</span>大模型基础与 Transformer</h2><details class="question" data-star="1" data-num="1" id="q0-1">
+<summary><span class="number">01<span>★</span></span><span>Transformer 的自注意力是怎么算的？Q、K、V 分别代表什么，为什么点积之后要除以 √d_k？</span><i></i></summary>
+<div class="answer"><div class="cue">匹配 → 归一化 → 加权求和</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>自注意力让每个词根据上下文分配注意力。Q 代表当前要找的信息，K 用来匹配，V 提供内容。先算 Q 和 K 的点积，除以 √dₖ 控制分数波动，再用 softmax 得到权重，对 V 加权求和。</p></div><div class="pro"><h3>专业详解</h3><p>每个 token 的隐藏向量经三个线性投影得到 Q、K、V。Q 是当前位置要匹配的条件，K 是各位置提供的匹配特征，V 是匹配后要聚合的信息。每个头计算 softmax(QKᵀ/√dₖ + mask)V，沿可见位置归一化，最后拼接各头并投影。</p><p>若 q、k 各分量近似独立、零均值、单位方差，点积的方差约为 dₖ，除以 √dₖ 后量级更稳定，减少 softmax 过早饱和。面试可以手写形状 Q=[T,dₖ]、Kᵀ=[dₖ,T]，分数矩阵是 [T,T]。因果掩码在 softmax 前把未来位置设为负无穷。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/1706.03762">原论文 ↗</a></p></div><aside><b>追问　为什么要除以根号？</b><p>维度越大，点积的波动通常越大，容易让一个词拿走几乎所有权重，梯度也变小。假设各项独立、均值为零、方差为 1，点积的标准差就是 √dₖ，除完后量级就稳定了。</p></aside>
+</div></details><details class="question" data-star="1" data-num="2" id="q0-2">
+<summary><span class="number">02<span>★</span></span><span>为什么 Transformer 能取代 RNN/CNN 成为大模型的主流架构？它到底解决了 RNN 的哪些硬伤（长依赖、串行、梯度）？</span><i></i></summary>
+<div class="answer"><div class="cue">训练并行 · 长程依赖 · 计算成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Transformer 训练时能并行处理多个位置，距离很远的两个词也能直接交互。相比 RNN 逐步传递信息，它缩短了梯度传播路径。代价是全局注意力计算量随序列长度平方增长。</p></div><div class="pro"><h3>专业详解</h3><p>RNN 的 t 步依赖 t−1 步，训练时间维难并行，跨距离信息要穿过多次递推，梯度可能衰减或放大。全局自注意力让可见 token 一层就能交互，训练时整段位置可以并行。普通 CNN 的感受野随层数增加，空洞卷积等可以缩短路径。</p><p>注意力缩短了依赖路径，长程信息仍可能被忽略。标准密集注意力随长度平方增长，自回归输出依然逐 token 依赖。若问为什么是主流，可以补上并行矩阵运算与大规模预训练的适配性。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/1706.03762">原论文 ↗</a></p></div><aside><b>追问　那它能一次把答案全写出来吗？</b><p>训练时已知整段文本，遮住未来位置就能并行算。生成时下一个词要看刚写出的词，所以通常还得一步步来。长文做全量注意力也很贵，长度翻倍，要算的相关性分数个数大约变四倍。</p></aside>
+</div></details><details class="question" data-star="0" data-num="3" id="q0-3">
+<summary><span class="number">03<span></span></span><span>Encoder-only、Decoder-only、Encoder-Decoder 三种架构的核心区别是什么？因果掩码（causal mask）在其中起什么作用？</span><i></i></summary>
+<div class="answer"><div class="cue">双向理解 · 因果生成 · 编解码</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>编码器可以同时看前后文，适合理解任务。解码器通过因果掩码遮住未来信息，适合逐步生成。编解码结构把两者结合起来，先读懂输入，再生成输出，翻译就是典型例子。</p></div><div class="pro"><h3>专业详解</h3><p>Encoder-only 一般双向读输入，适合表示学习和分类。Decoder-only 用因果自注意力做下一 token 预测。Encoder-Decoder 的编码器双向读源序列，解码器因果读目标序列并通过交叉注意力读编码结果。因果掩码让训练时每个目标位置只能看当前和过去的输入位置，防止未来标签泄漏。</p></div>
+</div></details><details class="question" data-star="1" data-num="4" id="q0-4">
+<summary><span class="number">04<span>★</span></span><span>从自注意力机制出发，解释 KV Cache 为什么能减少重复计算、提升推理速度？它又为什么会吃掉显存？</span><i></i></summary>
+<div class="answer"><div class="cue">因果掩码 · 复用 K/V · 显存</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>自回归生成时，新词不会改变前面位置已经算好的 K 和 V，所以可以把它们缓存起来。每一步只计算新位置，再读取历史缓存做注意力。这样省了重复计算，代价是上下文越长、并发越高，显存占用越大。</p></div><div class="pro"><h3>专业详解</h3><p>因果解码中，追加新 token 不会改写以往位置在各层的 K/V。每步只对新位置计算 Q/K/V，再让新 Q 与历史 K 和新 K 做注意力，按权重聚合对应的 V。历史 Q 无需为新位置保留。</p><p>单序列 KV 字节数约为 2×层数×缓存 token 数×KV 头数×头维×每元素字节数。32 层、8 个 KV 头、128 头维、BF16 时，每 token 约 128 KiB，8192 token 约 1 GiB。并发序列按实际驻留长度合计，另计分配开销。每步仍需读取历史 KV，长上下文下容易卡显存带宽。GQA、KV 量化、前缀共享和缩短输入分别作用于不同因子。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2309.06180">PagedAttention 论文 ↗</a></p></div><aside><b>追问　为什么不存 Q？需要多少显存？</b><p>旧 Q 是上一步用来提问的，新位置自带新 Q。显存粗算是 2 × 层数 × 词元数 × KV 头数 × 每头维度 × 每元素字节数。32 层、8 个 KV 头、每头 128 维、BF16，存 8192 个词元约 1 GiB。每一步仍得读历史缓存。</p></aside>
+</div></details><details class="question" data-star="0" data-num="5" id="q0-5">
+<summary><span class="number">05<span></span></span><span>PagedAttention 的核心理念是什么？它和传统按连续显存分配 KV Cache 的做法有什么区别？</span><i></i></summary>
+<div class="answer"><div class="cue">分块 · 映射 · 按需分配</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>PagedAttention 把 KV 缓存拆成固定大小的块，通过块表找到它们在显存中的位置。请求变长时再申请新块，减少了预留空间和碎片浪费，同一块显存就能支持更多并发请求。</p></div><div class="pro"><h3>专业详解</h3><p>把序列的逻辑 token 块映射到可不连续的显存块，需要时再分配。块表让注意力内核找到物理地址，公共前缀还能共享块，发生分叉写入时按需复制。它减少预留浪费和外部碎片，尾块仍有内部碎片，间接寻址也有成本。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2309.06180">PagedAttention 论文 ↗</a></p></div>
+</div></details><details class="question" data-star="0" data-num="6" id="q0-6">
+<summary><span class="number">06<span></span></span><span>FFN 前馈网络在大模型里承担什么作用？原版 Transformer 为什么把维度放大 4 倍再配 ReLU？现在的模型为什么改成门控结构（如 SwiGLU）？</span><i></i></summary>
+<div class="answer"><div class="cue">特征变换 · 扩维 · 门控</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>注意力负责在不同位置之间传递信息，FFN 负责对每个位置的特征做非线性变换。原版先扩维再压回去，增加表达能力。SwiGLU 通过门控，让模型根据输入选择保留哪些特征。</p></div><div class="pro"><h3>专业详解</h3><p>注意力在位置之间交换信息，FFN 对每个位置独立做通道变换。原版 4 倍扩张是容量与计算的设计选择。SwiGLU 常见形式是 Wₒ[SiLU(Wg x)⊙Wu x]，门控按输入调节特征，比较时通常缩窄中间维度以匹配参数量。</p></div>
+</div></details><details class="question" data-star="0" data-num="7" id="q0-7">
+<summary><span class="number">07<span></span></span><span>ReLU 有什么缺陷（死亡神经元、负半轴梯度为零）？主流大模型换用 GELU、SwiGLU 之后带来了什么实际收益？</span><i></i></summary>
+<div class="answer"><div class="cue">负半轴 · 平滑激活 · 特征选择</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>ReLU 在负半轴梯度为零，神经元长期落在这一区间就很难继续学习。GELU 的过渡更平滑，SwiGLU 还能按输入控制特征强弱。实际收益要在相近计算预算下比较。</p></div><div class="pro"><h3>专业详解</h3><p>ReLU 的负半轴梯度为零，若一个单元对大多数输入都落在负区间，可能长期不更新。GELU 平滑地抑制负值，SwiGLU 增加乘性门控和表达能力。实际收益看同参数量或计算预算下的训练与任务评测。</p></div>
+</div></details><details class="question" data-star="0" data-num="8" id="q0-8">
+<summary><span class="number">08<span></span></span><span>Prefill 和 Decode 两个阶段的计算特征有什么不同？一个偏算力密集、一个偏访存密集，这个差异对工程部署意味着什么？</span><i></i></summary>
+<div class="answer"><div class="cue">预填充 · 逐词生成 · 两种延迟</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Prefill 一次处理整段输入，通常更依赖算力。Decode 每次只生成少量新词元，却要反复读权重和 KV 缓存，常受显存带宽限制。部署时我分开看首词延迟和后续出词速度。</p></div><div class="pro"><h3>专业详解</h3><p>Prefill 并行处理输入 token，长 prompt 通常对算力和注意力开销更敏感。Decode 单步新增 token 少，往往反复读权重和 KV，更受带宽限制。部署上分开量 TTFT 和 token 间隔，调分块预填充、批量和上下文限额，避免长输入压住流式输出。</p></div>
+</div></details><details class="question" data-star="1" data-num="9" id="q0-9">
+<summary><span class="number">09<span>★</span></span><span>Top-K、Top-P、Temperature 分别控制什么？在客服、抽取、代码生成三类场景里你会怎么组合设置？</span><i></i></summary>
+<div class="answer"><div class="cue">温度 · 候选数量 · 累计概率</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Temperature 调整概率分布的集中程度，Top-K 限制候选数，Top-P 限制累计概率范围。客服优先低温和可靠引用，抽取用低温加结构约束，代码生成先求稳定，需要探索多种方案时再提高温度。</p></div><div class="pro"><h3>专业详解</h3><p>Temperature 先缩放 logits，温度越高分布越平。Top-K 保留固定数量候选，Top-P 保留累计概率达到阈值的最小候选集，再归一化采样。客服用低温配证据约束，字段抽取用贪心或低温加 schema，代码交付先低温加测试，探索多个解法再适当提高温度。</p><p>不要用低温承诺事实正确或完全可复现。参数顺序和可用范围依服务端而异，定一组基线后逐项调，在引用正确率、schema 通过率、代码测试通过率和延迟上验收。</p></div><aside><b>追问　温度调到零就不会答错了吗？</b><p>它只会让选词更集中。资料错了，模型也可能每次都答同一个错答案。我通常先固定其他参数，再调一个，分别看客服引用、抽取字段和代码测试的通过情况。</p></aside>
+</div></details><details class="question" data-star="0" data-num="10" id="q0-10">
+<summary><span class="number">10<span></span></span><span>位置编码有哪些方案（绝对位置、相对位置、RoPE、ALiBi）？RoPE 为什么成为当前主流？1M 级别的长上下文又是怎么做到的？</span><i></i></summary>
+<div class="answer"><div class="cue">位置关系 · RoPE · 长文验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>位置编码让模型区分顺序和距离。RoPE 通过旋转 Q 和 K，把相对位置体现在注意力分数里。要支持超长上下文，还要调整位置尺度、做长文本训练，并验证模型能否找到分散在长文里的证据。</p></div><div class="pro"><h3>专业详解</h3><p>绝对编码把位置向量加到输入，相对编码直接表达距离，RoPE 按位置旋转 Q/K、让点积含相对位置信息，ALiBi 在分数中加入随距离变化的偏置。长窗口依赖位置尺度调整与长序列训练，也依赖高效注意力、内存管理等工程支持。窗口长度和有效检索、跨段推理要分别测。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-1"><h2><span>八股文</span>微调、蒸馏与量化</h2><details class="question" data-star="1" data-num="11" id="q0-11">
+<summary><span class="number">11<span>★</span></span><span>LoRA 的数学原理是什么？为什么&quot;低秩分解&quot;能用极小的参数量逼近全量微调的效果？</span><i></i></summary>
+<div class="answer"><div class="cue">冻结底座 · 低秩增量 · 参数量</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>LoRA 冻结原模型，只训练两个小矩阵，用它们的乘积表示权重变化。很多任务能复用原来的能力，需要调整的方向有限，所以较少的参数也可能取得接近全量微调的效果。</p></div><div class="pro"><h3>专业详解</h3><p>冻结 W₀，令 W=W₀+(α/r)BA。若 W₀ 是 m×n，则 B 为 m×r、A 为 r×n，训练参数由 mn 变成 r(m+n)。预训练底座已具备通用表示，部分下游任务的更新可以用低秩子空间近似，这是要靠实验验证的假设。</p><p>4096×4096 权重取 r=8，单个矩阵的可训练参数从约 1678 万变为 65536，约 1/256。通常一侧零初始化让初始增量为零。单适配器推理可合并权重，多租户热切换时可保留独立适配器。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2106.09685">LoRA 论文 ↗</a></p></div><aside><b>追问　为什么这么少的参数也能学会？</b><p>已有能力可以复用，有些任务只需沿少数方向调整。常见公式是 W＝W₀＋(α/r)BA。4096×4096 的矩阵取 r＝8，只训练 65536 个参数，约是原来的 1/256。任务差异很大时要实际比较效果。</p></aside>
+</div></details><details class="question" data-star="1" data-num="12" id="q0-12">
+<summary><span class="number">12<span>★</span></span><span>LoRA 微调时你一般动哪几个参数（rank、alpha、target_modules、学习率）？rank 取大取小分别有什么影响？</span><i></i></summary>
+<div class="answer"><div class="cue">容量 · 缩放 · 训练范围</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会先确定改哪些层，再调 rank、alpha 和学习率。rank 决定能表达多复杂的变化，alpha 影响增量强度。rank 太小可能学不够，太大又增加开销和过拟合风险，最后看验证集选。</p></div><div class="pro"><h3>专业详解</h3><p>我把 rank 当容量，alpha 当增量缩放，target_modules 决定改哪些线性层，学习率决定更新幅度。先固定数据、训练步数和评测，小 rank 做基线，再比较更高 rank 以及注意力投影扩到 MLP 的增益。</p><p>常规 LoRA 缩放是 α/r，改 rank 时要说明是否保持缩放比例。训练集和验证集都差，核查数据后再加容量。训练集好而验证集下滑，检查过拟合或分布不一致。共同监控领域任务、通用能力、显存和耗时。</p></div><aside><b>追问　rank 越大越好吗？</b><p>我会拿 8 和 16 这类起点做对照，普通 LoRA 里注意 α/r 的比例。训练和验证都差，先查数据再考虑加容量。训练很好、验证变差，就要防过拟合。</p></aside>
+</div></details><details class="question" data-star="0" data-num="13" id="q0-13">
+<summary><span class="number">13<span></span></span><span>QLoRA 和 LoRA 有什么区别？4bit 量化会付出什么代价，什么场景下不能接受这种代价？</span><i></i></summary>
+<div class="answer"><div class="cue">四位底座 · 高精度计算 · 误差</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>QLoRA 把冻结的底座权重压到 4 位存储，计算时再按需恢复到更高精度，训练的仍是 LoRA 参数。它主要节省显存，但会引入量化误差，所以关键字段抽取要跟高精度版本单独对比。</p></div><div class="pro"><h3>专业详解</h3><p>QLoRA 把冻结的基座以 4 bit 存储，计算时按需反量化到计算精度，训练的仍是 LoRA 适配器。典型实现使用 NF4、双重量化等节省内存。量化有逼近误差，反量化和算子支持影响速度，对低容错抽取、长上下文或特定硬件需实测。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2305.14314">QLoRA 论文 ↗</a></p><p>区分训练基座量化、部署权重量化和 KV 量化。训练显存仍包括激活与适配器梯度。关键任务拿高精度基线按长文本、稀有实体和难例做切片对比。</p></div><aside><b>追问　4 位训练就只占原来四分之一的显存吗？</b><p>只有底座权重这部分接近这个比例。训练还要存中间结果、梯度和优化器状态，整张显卡能省多少得实测。</p></aside>
+</div></details><details class="question" data-star="0" data-num="14" id="q0-14">
+<summary><span class="number">14<span></span></span><span>全量微调、LoRA、Prompt Tuning、Adapter 这几种方案怎么取舍？什么情况下必须做全量微调？</span><i></i></summary>
+<div class="answer"><div class="cue">适配范围 · 训练成本 · 能力上限</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>数据和算力有限时，我优先试软提示、Adapter 或 LoRA。它们分别调整输入表示、增加小模块、学习权重增量。只有任务差异大，而且轻量方案已经验证到上限时，我才考虑全量微调。</p></div><div class="pro"><h3>专业详解</h3><p>提示调优只训练软提示向量，参数少。Adapter 在层间加可训练模块，可能增加推理开销。LoRA 改权重的低秩增量，部署可合并。全量微调自由度最大但成本和遗忘风险高。当参数高效方案在真实对照上到达上限、任务需要广泛参数适配且有数据和算力时，再验证全量方案。</p></div>
+</div></details><details class="question" data-star="0" data-num="15" id="q0-15">
+<summary><span class="number">15<span></span></span><span>微调之后出现灾难性遗忘，你会怎么诊断？有哪些工程手段可以缓解（数据混比、学习率、早停、评测集监控）？</span><i></i></summary>
+<div class="answer"><div class="cue">新旧任务 · 对照评测 · 早停</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>微调后新任务变好、原有能力明显下降，我会怀疑灾难性遗忘。先用相同配置回测新旧两套题，再通过混入通用数据、降低学习率或提前停止训练，选一个两边都能接受的版本。</p></div><div class="pro"><h3>专业详解</h3><p>用同一推理配置比较基座、多个 checkpoint 的通用集与领域集，分清模板变更、分布偏移和能力退化。缓解可混入通用回放样本、降低学习率、减少训练步、早停或切换为适配器。验收给通用指标设下限，同时看领域收益。</p></div>
+</div></details><details class="question" data-star="1" data-num="16" id="q0-16">
+<summary><span class="number">16<span>★</span></span><span>什么场景该用微调，什么场景该用 RAG 或提示词？你的判断依据是什么？三者能不能叠加使用？</span><i></i></summary>
+<div class="answer"><div class="cue">指令问题 · 知识缺口 · 行为习惯</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先定位错误来源。要求没说清，就改提示词。缺最新的内部资料，就用 RAG。资料和要求都给对了，模型仍然反复分错业务类别，才考虑用高质量样本微调。</p></div><div class="pro"><h3>专业详解</h3><p>先定位失败在哪层。缺指令或输出约束先修提示词与 schema。缺实时、私有或需引用的知识用 RAG。证据已给足、提示迭代仍无法稳定执行领域任务，并有成体系的高质量样本时，再考虑微调。</p><p>例如制度问答由 RAG 提供生效条款，提示词要求引用和证据不足处理，微调用于统一领域分类或报告格式。对同一批失败样本跑“原基线、给正确证据、改提示、加适配器”消融，避免拿微调弥补漏召回。</p></div><aside><b>追问　三种能一起用吗？</b><p>能。检索负责找最新条款，提示词规定怎么引用，微调让模型更熟悉公司的分类习惯。我会先把正确条款直接给模型试一次，看问题是不是出在检索。</p></aside>
+</div></details><details class="question" data-star="0" data-num="17" id="q0-17">
+<summary><span class="number">17<span></span></span><span>知识蒸馏的完整流程是什么？Teacher 和 Student 分别怎么训练，蒸馏温度参数起什么作用？</span><i></i></summary>
+<div class="answer"><div class="cue">教师示范 · 软标签 · 学生验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>蒸馏是用大模型的输出指导小模型训练。能拿到概率时，调高温度可以保留不同候选之间的相似关系。只有文本就学习示范答案。最后用独立测试集检查学生有没有继承老师的错误。</p></div><div class="pro"><h3>专业详解</h3><p>先选训练好的 Teacher，准备有代表性的输入，采集软分布或生成示范，再训练小 Student。可结合真实标签交叉熵和高温软分布的 KL 项。温度提高会显露较小概率类别间关系，线上通常按正常温度推理。只有老师输出文本时做序列级蒸馏，仍要用独立集检查老师错误有没有被传下去。</p></div>
+</div></details><details class="question" data-star="0" data-num="18" id="q0-18">
+<summary><span class="number">18<span></span></span><span>INT4/INT8 量化相比 FP16 会带来哪些代价（精度、长文本稳定性、算子支持）？如果量化到 2bit 会发生什么？</span><i></i></summary>
+<div class="answer"><div class="cue">显存收益 · 精度损失 · 硬件支持</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>量化通过降低权重的存储精度减少显存和带宽需求。位数越低，通常越容易损失细节。比如压到 2 位，可能需要保留部分高精度层。我会同时测任务质量和实际推理速度。</p></div><div class="pro"><h3>专业详解</h3><p>权重 INT8/INT4 可降低权重内存与带宽压力，速度取决于硬件、算子、量化粒度和反量化开销。测试长文本、数字、代码和罕见模式，KV 缓存精度单独控制。2 bit 误差更大，可能要混合精度或量化感知训练，收益和可接受性由目标负载验证。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-2"><h2><span>八股文</span>推理部署与模型选型</h2><details class="question" data-star="1" data-num="19" id="q0-19">
+<summary><span class="number">19<span>★</span></span><span>模型选型你会考虑哪些因素？参数规模、上下文长度、推理成本、私有化要求、中文能力，怎么排优先级？</span><i></i></summary>
+<div class="answer"><div class="cue">部署门槛 · 任务质量 · 成功成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先筛掉不满足数据安全、部署和延迟要求的模型，再拿真实中文问题、长文和工具调用做对比。效果达标后，我看完成一次任务的总成本，把重试和人工接管也算进去。</p></div><div class="pro"><h3>专业详解</h3><p>先设硬门槛，确认数据能否出域、部署环境和业务 SLA，再用真实样本考察中文理解、引用、工具调用、结构化成功率、拒答与长文能力。对过线候选按单位成功任务成本、TTFT、P95 和峰值吞吐排序。</p><p>模型小但补检、重试和人工复核多，单位成功任务可能更贵。上下文按实际长度分位和不同证据位置测，成本按输入、输出、缓存与服务资源分开算。简单请求走小模型、复杂请求升级时，也要评估路由误判。</p></div><aside><b>追问　为什么不直接挑便宜的小模型？</b><p>比如小模型一次便宜一半，但经常重试，还要人接手。把失败、重试和人工复核的费用一起算，再除以成功任务数，才知道谁真省钱。</p></aside>
+</div></details><details class="question" data-star="0" data-num="20" id="q0-20">
+<summary><span class="number">20<span></span></span><span>vLLM、TGI、TensorRT-LLM、Triton Inference Server 各自的定位和差异是什么？什么团队该选哪个？</span><i></i></summary>
+<div class="answer"><div class="cue">服务框架 · 硬件优化 · 运维</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>vLLM 和 TGI 都能提供大模型推理服务。针对 NVIDIA 硬件做深度优化，可以评估 TensorRT-LLM。要统一管理多种模型和推理后端，可以看 Triton。最终以目标机器上的实测为准。</p></div><div class="pro"><h3>专业详解</h3><p>vLLM 面向 LLM 服务和高吞吐调度。TGI 是 Hugging Face 生态的推理服务方案，选型前核查维护状态和目标模型支持。TensorRT-LLM 偏 NVIDIA GPU 内核与构建优化。Triton 是通用推理服务框架，可通过后端承载具体执行引擎。比较同硬件、模型和请求分布下的兼容性、吞吐、尾延迟与维护成本。 <a target="_blank" rel="noreferrer" href="https://huggingface.co/docs/text-generation-inference/index">TGI 官方文档 ↗</a></p></div>
+</div></details><details class="question" data-star="0" data-num="21" id="q0-21">
+<summary><span class="number">21<span></span></span><span>PD 分离（Prefill / Decode 分离部署）的原理是什么？能带来多少吞吐收益，代价是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">资源拆分 · 缓存传输 · 吞吐</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>PD 分离把处理输入和逐词生成放到不同的计算资源上，各自独立扩容，减少长输入对其他用户生成速度的干扰。代价是要跨设备传 KV 缓存，收益取决于网络和请求分布。</p></div><div class="pro"><h3>专业详解</h3><p>把 prompt 预填充和逐 token 解码放在不同资源池，prefill 完成后移交 KV，两个池可独立扩缩容，从而降低长请求对 decode 的干扰。代价包括 KV 跨节点传输、调度和故障协调。用真实长度分布对比同成本下满足 TTFT 与 token 间隔阈值的请求吞吐，收益无固定倍数。</p></div>
+</div></details><details class="question" data-star="1" data-num="22" id="q0-22">
+<summary><span class="number">22<span>★</span></span><span>首 token 延迟高，你会从模型、推理框架、请求链路三个层面分别做哪些优化？</span><i></i></summary>
+<div class="answer"><div class="cue">链路计时 · 排队 · 预填充</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>用户等首个词元太久，我先把时间拆成入口排队、检索、模型排队、预填充和网络转发。检索慢就并行查，输入太长就压缩证据，排队严重就调度或扩容。最后用同一批流量复测。</p></div><div class="pro"><h3>专业详解</h3><p>先把客户端首 token 拆成入口排队、鉴权和检索、模型队列、prefill、首包转发。模型侧缩短 prompt 或试更快模型。框架侧比较前缀缓存、预热、分块预填充和调度配置。链路侧并行无依赖的检索、复用连接并检查代理缓冲。</p><p>用同一批负载分别看冷热请求、长短输入的 TTFT P50/P95，另外盯流式 token 间隔、GPU 利用率和任务质量。若短请求快但长请求把队列堵住，优先处理输入长度和调度。</p></div><aside><b>追问　怎么证明优化有效？</b><p>把同一批长短问题按相同并发再跑一遍。看用户收到第一个有效词元的时间，也看最慢的那批请求。只把“正在处理”提前显示，不能算首字变快。</p></aside>
+</div></details><details class="question" data-star="0" data-num="23" id="q0-23">
+<summary><span class="number">23<span></span></span><span>高并发下 token 生成速度慢，有哪些解法（continuous batching、量化、投机解码、多副本扩容、请求排队）？各自的瓶颈在哪？</span><i></i></summary>
+<div class="answer"><div class="cue">单请求速度 · 系统吞吐 · 排队</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>高并发下我先看是生成本身变慢，还是请求在排队。前者可试量化或投机解码，后者可调连续批处理或增加副本。批次过大会拖慢单个用户，所以吞吐和出词间隔要一起看。</p></div><div class="pro"><h3>专业详解</h3><p>Continuous batching 提高设备利用率，但批太大会拉长单请求 token 间隔。量化可降带宽压力但依赖算子。投机解码依赖接受率。扩副本改善总吞吐，需负载均衡和缓存局部性。入口排队要有上限与超时，能保护系统，不能增加服务容量。</p></div>
+</div></details><details class="question" data-star="0" data-num="24" id="q0-24">
+<summary><span class="number">24<span></span></span><span>投机解码（Speculative Decoding / MTP）的原理是什么？为什么在某些场景下它反而会变慢？</span><i></i></summary>
+<div class="answer"><div class="cue">预测候选 · 并行验证 · 接受率</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>投机解码先让小模型预测几个词，再由大模型一次验证。预测准时，一轮就能推进多个位置。预测差或验证开销太高，额外计算反而会拖慢速度，所以要看候选接受率。</p></div><div class="pro"><h3>专业详解</h3><p>草稿模型或 MTP 先提出多个候选 token，目标模型并行验证并接收有效前缀。正确的验收与拒绝采样可保持目标分布。草稿代价高、候选接受率低，或原本批量已经把 GPU 跑满时，额外工作可能超过节省。</p></div>
+</div></details><details class="question" data-star="0" data-num="25" id="q0-25">
+<summary><span class="number">25<span></span></span><span>KV Cache 和 prompt cache 分别怎么运作？两者的失效时机分别是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">单次生成 · 跨请求复用 · 失效</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>KV Cache 主要复用同一次生成里已经算过的历史信息。前缀缓存还能让不同请求复用相同开头的计算结果。模型配置变了、开头的词元变了，或者缓存被淘汰了，都可能影响命中。</p></div><div class="pro"><h3>专业详解</h3><p>请求内 KV 缓存复用历史位置，结束后通常可回收。前缀缓存跨请求按相同 token 前缀重用预填充结果，共享块可在请求释放后继续保留至淘汰。模型、适配器、位置配置变化或缓存逐出会影响命中。同义文本不会自动命中精确前缀。</p></div>
+</div></details><details class="question" data-star="0" data-num="26" id="q0-26">
+<summary><span class="number">26<span></span></span><span>7B、14B、32B、72B 模型做私有化部署，显存怎么估算？bf16、INT8、INT4 分别大概需要多少（含 KV Cache 余量）？</span><i></i></summary>
+<div class="answer"><div class="cue">权重 · KV 缓存 · 运行余量</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>权重显存可以先按参数量乘每个参数占用的字节数估算。比如 14B 模型，BF16 约 28 GB，INT8 约 14 GB，INT4 约 7 GB。实际部署还要加并发请求的 KV 缓存和运行时开销。</p></div><div class="pro"><h3>专业详解</h3><p>仅权重理论值按参数量×字节数估算。按十进制 GB，7/14/32/72B 的 BF16 约 14/28/64/144，INT8 约 7/14/32/72，INT4 约 3.5/7/16/36。实际容量再加量化元数据、运行工作区、通信和并发 KV，按第 4 题计算。例：32B INT4 权重约 16 GB，若每条 8K KV 约 1 GiB、并发 4 条，另需约 4 GiB KV，再做峰值压测。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-3"><h2><span>八股文</span>RAG 链路与检索</h2><details class="question" data-star="1" data-num="27" id="q0-27">
+<summary><span class="number">27<span>★</span></span><span>RAG 的完整链路是什么？离线建库侧和在线问答侧分别包含哪些环节，每一环的输入输出是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">离线建库 → 在线检索 → 带证据回答</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>RAG 分离线和在线两条链路。离线把文档解析、切分，带上权限和版本建立索引。在线先按问题查资料，合并排序后把相关片段交给模型生成，最后核对引用，方便用户追溯原文。</p></div><div class="pro"><h3>专业详解</h3><p>离线把原文件解析成带页码和结构的块，清洗、切片、附版本与 ACL，生成向量并写入稠密和稀疏索引，校验后发布。在线将用户身份和问题转成授权范围及检索查询，取候选、融合去重、重排与组装证据，模型输出答案和引用，应用校验引用并返回。</p><p>拿“新版报销限额”举例，从原文件定位到第几页、召回哪条证据、是否按用户权限及生效日期筛选都得能追踪。每阶段记候选 ID、版本、延迟和错误。看到正确答案仍要检查引用能否直接支撑。</p></div><aside><b>追问　用户说答错了，你从哪儿查？</b><p>我会顺着这条请求看三件事。正确条款有没有进候选，排序后有没有留给模型，模型有没有按它来答。找到在哪一步丢的，就知道先改哪儿。</p></aside>
+</div></details><details class="question" data-star="1" data-num="28" id="q0-28">
+<summary><span class="number">28<span>★</span></span><span>大模型上下文已经做到 1M 了，为什么还需要 RAG？RAG 的本源价值到底是什么，长上下文会取代它吗？</span><i></i></summary>
+<div class="answer"><div class="cue">有效资料 · 访问权限 · 输入成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>长上下文解决一次能读多少，RAG 解决这次应该读什么。企业文档有版本和权限差异，检索可以先选出当前有效、用户可见的资料，同时控制输入成本。范围明确的短资料包也可以直接读。</p></div><div class="pro"><h3>专业详解</h3><p>长上下文解决单次能放多少输入。RAG 还负责从持续变化的海量数据中选择相关且授权的证据，控制成本、支持更新和引用。长窗口适合一次性的已知资料包，也适合取回证据后扩展相邻段落。</p><p>让模型读完整个已授权的几十页合同可以是合理基线。整个公司知识库持续更新、多租户且有版本规则时，仍需外部检索和授权。用同一批任务比较命中、引用、延迟、成本，并测试长文中间位置和冲突证据。</p></div><aside><b>追问　什么时候直接用长上下文？</b><p>用户明确指定了两份合同，让我逐条比较，我会先试直接放进去。资料范围已经很清楚，切得太碎反而容易漏掉前后的例外条款。</p></aside>
+</div></details><details class="question" data-star="0" data-num="29" id="q0-29">
+<summary><span class="number">29<span></span></span><span>RAG 答得不准，你会按什么顺序排查？怎么区分是&quot;召回错、排序错、还是生成错&quot;？</span><i></i></summary>
+<div class="answer"><div class="cue">查入库 → 查候选 → 查最终证据</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先确认正确原文已经入库，用户也有权查看。候选里没有它，查召回。有候选但没进模型，查重排和截断。原文给对了仍答错，再看生成提示和模型能力。</p></div><div class="pro"><h3>专业详解</h3><p>先确认正确证据是否被解析入库且在当前授权和生效范围。再看融合前后的候选池是否有证据，再看重排与截断后是否还在，最后查答案是否正确使用。把正确证据直接喂给同一生成流程测上限，能区分检索失败和生成失败。</p></div>
+</div></details><details class="question" data-star="0" data-num="30" id="q0-30">
+<summary><span class="number">30<span></span></span><span>Agentic RAG 是什么？和一次性的线性 RAG 相比，它多了哪些能力，代价是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">动态决策 · 补检 · 退出条件</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>普通 RAG 多数按固定流程检索一次。Agentic RAG 能根据首轮证据决定是否改写、拆问或换来源。适合多跳问题，但要限制轮次和时间，避免反复查同一份资料。</p></div><div class="pro"><h3>专业详解</h3><p>Agentic RAG 允许根据第一次证据动态决定改写、拆解、换源或继续检索，适合多跳和首轮证据不足的问答。它增加模型调用、尾延迟和错误累积。通过证据覆盖阈值、时间和轮次上限控制，只对需要的请求启用。</p></div>
+</div></details><details class="question" data-star="0" data-num="31" id="q0-31">
+<summary><span class="number">31<span></span></span><span>Query 改写解决什么问题？指代消歧、多查询扩展、HyDE 分别适合什么场景？</span><i></i></summary>
+<div class="answer"><div class="cue">指代补全 · 多种问法 · 假设文档</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>查询改写让用户的表达更适合检索。多轮问题先补全指代，术语差异大就扩展几种说法。HyDE 先生成一段假设文档来找相似原文，最终证据仍以真实文档为准。</p></div><div class="pro"><h3>专业详解</h3><p>指代消歧把“那它呢”补成独立问题，保留原问题校验。多查询扩展适合术语有别名、多角度，需去重防漂移。HyDE 先生成假设答案或文档再向量检索，适合短而抽象的问题，但它生成的内容只能用于检索，不能当证据。</p></div>
+</div></details><details class="question" data-star="1" data-num="32" id="q0-32">
+<summary><span class="number">32<span>★</span></span><span>为什么要用向量检索 + BM25 的混合召回？稠密检索和稀疏检索各自补了对方哪一块短板？</span><i></i></summary>
+<div class="answer"><div class="cue">关键词精确匹配 · 向量语义匹配 · 融合</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>混合检索是为了兼顾精确匹配和语义理解。比如查制度编号，BM25 更容易命中原文。问“出差住店怎么报”，向量能找到“差旅住宿标准”。两路合并去重，再重排，可以减少漏召回。</p></div><div class="pro"><h3>专业详解</h3><p>BM25 利用词频、词稀有度和文档长度，产品编码、精确名称、法条号匹配有优势。向量检索用语义表示处理口语改写、同义词，但可能混淆相近型号。两路独立取候选，用 RRF 或校准融合，再对小候选池重排。</p><p>如“差旅怎么报”靠语义找报销制度，“BX-2025-17”靠精确词命中。先按精确实体、口语、混合问题分层比较候选 Hit@K、重排后 NDCG 和检索 P95。中文分词与编码保留也要纳入实验。</p></div><aside><b>追问　怎么知道两路值得做？</b><p>同一批题跑三遍，分别只用关键词、只用向量、两路一起用。把编号题和口语题分开看，算前五条里找对的比例，再看多花的时间值不值。</p></aside>
+</div></details><details class="question" data-star="0" data-num="33" id="q0-33">
+<summary><span class="number">33<span></span></span><span>RRF 的原理和公式是什么？为什么它比直接对不同模型的相似度分数做加权平均更稳？</span><i></i></summary>
+<div class="answer"><div class="cue">按名次融合 · 避免分数偏差</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>RRF 把每一路的排名换成分数再相加。因为向量相似度和 BM25 的原始分值不在同一尺度，用名次更容易合并。代价是会丢失相邻结果之间的实际分差。</p></div><div class="pro"><h3>专业详解</h3><p>RRF 对候选 d 求和 Σᵢ 1/(k+rankᵢ(d))，未出现的路贡献 0。它用名次规避 BM25 与余弦分数不可直接比的问题。k 越小越偏头部，排名法会丢失分差；需要权重时用验证集调各路系数。</p></div>
+</div></details><details class="question" data-star="1" data-num="34" id="q0-34">
+<summary><span class="number">34<span>★</span></span><span>Cross-Encoder 重排和双塔向量召回在结构、精度、耗时上有什么区别？为什么不能全量用重排模型？</span><i></i></summary>
+<div class="answer"><div class="cue">双塔初筛 · 交叉编码精排 · 延迟</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>双塔把问题和文档分开编码，文档向量能提前算，适合大范围召回。重排模型把问题和原文放在一起读，能分清细节差异，但每一对都要计算，所以一般只处理前几十个候选。</p></div><div class="pro"><h3>专业详解</h3><p>双塔分别编码问题和文档，文档能离线缓存，在线向量查找适合大候选池。Cross-Encoder 把问题和候选拼接，让 token 交互后出相关性分数，能分辨细粒度限定条件。它通常需逐对计算，成本随候选数和长度增长。</p><p>先测融合候选的证据覆盖，再扫入重排候选数与输出 Top-K。若正确证据根本没召回，重排无从修复。评估重排前后 Hit@K、MRR 与 P95，设超时并按需回退到融合排序。</p></div><aside><b>追问　重排也救不了什么情况？</b><p>正确条款压根没进候选，后面就选不出来。我先看前 30 条里有没有它，再看重排能不能把它送进前 5，最后算多花了多少时间。</p></aside>
+</div></details><details class="question" data-star="0" data-num="35" id="q0-35">
+<summary><span class="number">35<span></span></span><span>混合检索里 BM25 和向量的权重怎么定？你用什么方法验证这组权重是真的更优？</span><i></i></summary>
+<div class="answer"><div class="cue">单路基线 · 权重对照 · 独立验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会从等权融合开始，固定候选数量和重排模型，分别看编号题、口语题的效果。用验证集选权重，再用另一批问题确认收益，同时检查延迟是否超出预算。</p></div><div class="pro"><h3>专业详解</h3><p>先跑单路和无权重 RRF，再调加权 RRF，若融合原始分数须先校准。把候选数量和重排器固定，按查询类型划分验证集，网格搜权重，在独立集复核 Hit@K、NDCG 与尾延迟。可按可解释路由策略区分编号题和口语题，再验证误路由。</p></div>
+</div></details><details class="question" data-star="0" data-num="36" id="q0-36">
+<summary><span class="number">36<span></span></span><span>父子分块（small-to-big）的原理是什么？为什么它能同时兼顾召回精度和上下文完整性？</span><i></i></summary>
+<div class="answer"><div class="cue">小块匹配 · 父段补全 · 去重</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>父子分块是用小段提高匹配精度，再回到大段补齐上下文。比如命中“上限 500 元”，还要把适用城市和例外情况带回来。多个子块属于同一段时，只放一次。</p></div><div class="pro"><h3>专业详解</h3><p>用小块匹配精确语义，命中后用 parent_id 取所在段落或邻接窗口交给模型。父块去重，预算内优先保留命中的子块及相邻限定条件。父块授权和版本仍要复核。</p></div>
+</div></details><details class="question" data-star="0" data-num="37" id="q0-37">
+<summary><span class="number">37<span></span></span><span>向量、BM25、图谱、历史案例四路召回的结果怎么融合、去重、排序？多路是不是一定比单路好？</span><i></i></summary>
+<div class="answer"><div class="cue">统一证据 · 融合去重 · 逐路验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先把各路结果统一到原文段落和版本，再去重、融合、重排。每增加一路，就对比它多找回多少正确证据、增加多少延迟，避免重复内容挤掉有效信息。</p></div><div class="pro"><h3>专业详解</h3><p>各路先加权限和版本约束，将结果映射到同一证据单元，按文档版本与段落 ID 去重。用 RRF 或校准分数融合，再按相关性、证据覆盖和多样性重排。做逐路消融，噪声、延迟或重复率抵消收益的路直接下线。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-4"><h2><span>八股文</span>文档解析与切片</h2><details class="question" data-star="0" data-num="38" id="q0-38">
+<summary><span class="number">38<span></span></span><span>PDF、Word、Excel、扫描件分别怎么解析？表格为什么建议存成 HTML 而不是 Markdown 或纯文本？</span><i></i></summary>
+<div class="answer"><div class="cue">按格式解析 · 保留结构 · 标注来源</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>PDF 重点还原阅读顺序，Word 保留标题层级，Excel 保留表头和单位，扫描件先做 OCR。复杂表格适合用 HTML 表达跨行跨列关系，同时保留能检索的文本和原始位置。</p></div><div class="pro"><h3>专业详解</h3><p>可读 PDF 有文本也要恢复阅读顺序，扫描件做 OCR 和版面识别；Word 读标题、列表、表格结构；Excel 读 sheet、区域、表头、公式和显示值。复杂表用可净化 HTML 表达 rowspan/colspan，另保留可检索文字和源坐标，简单表用 Markdown 足够。</p></div>
+</div></details><details class="question" data-star="0" data-num="39" id="q0-39">
+<summary><span class="number">39<span></span></span><span>合并单元格、跨行跨列的复杂表格怎么还原结构？超大表格（数千字以上）怎么切片，召回时又怎么保证完整性？</span><i></i></summary>
+<div class="answer"><div class="cue">合并单元格 · 继承表头 · 回查原表</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>复杂表格先还原行列对应关系，再按业务行组切开。每块保留表头、单位、行键和来源坐标。遇到跨全表的汇总问题，我会回原表计算，避免只拿几条命中结果做统计。</p></div><div class="pro"><h3>专业详解</h3><p>构建单元格网格，保存原始合并范围、多层表头、单位和行键。大表按业务行组或列组切片，每块继承表头、主键、时间和单位；按表 ID 回取相邻行。跨全表统计交给 SQL 或代码计算，并返回源范围。</p></div>
+</div></details><details class="question" data-star="1" data-num="40" id="q0-40">
+<summary><span class="number">40<span>★</span></span><span>常见的 Chunking 策略有哪些（固定长度、递归字符、按标题层级、语义切分、QA 对切分）？分别适合什么类型的文档？</span><i></i></summary>
+<div class="answer"><div class="cue">结构优先 · 长度兜底 · 任务验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我的切片原则是优先保留完整的语义单元。制度按标题和条款切，问答按整对保留，长段落再按句子递归拆分。最后拿跨段条件题验证，既要能搜到，也要能答全。</p></div><div class="pro"><h3>专业详解</h3><p>固定长度适合格式较齐的短素材；递归切分按段、句降级，适合杂文档；有目录的规章按标题层级，块中带路径；长篇叙述可用语义边界；FAQ 用 QA 整对防答案丢语境。表格和代码保留其结构。</p><p>先按结构，再把过长块按句切成子块。用同一检索与模型基础设施比较不同切法，测表头和例外条件是否留存、候选命中、最终引用和 token 消耗。若只改块大小，必须固定或记录索引版本。</p></div><aside><b>追问　怎么知道切得好不好？</b><p>我会挑几道必须同时看到正文和例外才能答对的题。对比不同切法能不能找齐这些话，再看回答准不准、需要塞给模型多少字。</p></aside>
+</div></details><details class="question" data-star="0" data-num="41" id="q0-41">
+<summary><span class="number">41<span></span></span><span>Chunk size 和 overlap 怎么定？切得太碎和切得太大分别会引发什么问题？</span><i></i></summary>
+<div class="answer"><div class="cue">块大小 · 重叠量 · 证据完整性</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>块太小容易丢上下文，太大会稀释关键信息。我会用几组长度和重叠量做对照，看正确证据能否进前几条、有没有重复结果，以及模型实际要读多少内容。</p></div><div class="pro"><h3>专业详解</h3><p>根据嵌入输入上限、文档结构和典型问题确定起点，按评测扫长度及重叠。太碎会丢定义和限定条件，太大会稀释表示并占 prompt。重叠过多会让重复块挤掉其他证据，合并相邻块且做去重。</p></div>
+</div></details><details class="question" data-star="0" data-num="42" id="q0-42">
+<summary><span class="number">42<span></span></span><span>切片把语义切断了，有哪些补偿手段（重叠窗口、父子块、上下文补全、摘要索引、表格不拆）？</span><i></i></summary>
+<div class="answer"><div class="cue">邻段补齐 · 父子块 · 原文定位</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会根据内容补上下文。普通段落可以加少量重叠，制度命中后补回整条，表格带上表头和单位。长章节可先用摘要定位，再回正文核对和引用。</p></div><div class="pro"><h3>专业详解</h3><p>段落边界处可小幅重叠，子块被召回后回填父块、邻句和标题。对长章节可先检索摘要再定位正文；不可拆的表保留原结构，按行列范围建代理索引。检索摘要仍要回原文引用。</p></div>
+</div></details><details class="question" data-star="0" data-num="43" id="q0-43">
+<summary><span class="number">43<span></span></span><span>知识库多版本共存时，怎么保证召回的是最新版本、老版本被过滤掉？</span><i></i></summary>
+<div class="answer"><div class="cue">生效日期 · 发布版本 · 回源核验</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会按问题对应的日期选有效版本。新版索引建好并核验后再统一切换，查询时筛选版本，引用时再核对原文。这样既能回答现行制度，也能处理历史问题。</p></div><div class="pro"><h3>专业详解</h3><p>为每个逻辑文档记录版本、发布时间、生效区间和发布状态，先写新索引并校验，再切换活跃版本或发布代号。检索和引用回源都校验同一快照。问历史政策时显式带查询日期，删除立即让目录拒绝访问，索引异步清理。</p></div>
+</div></details><details class="question" data-star="0" data-num="44" id="q0-44">
+<summary><span class="number">44<span></span></span><span>图片、表格、语音这类非文本内容怎么入库？又怎么和对应的文本 Chunk 建立关联，最终展示给用户？</span><i></i></summary>
+<div class="answer"><div class="cue">可检索描述 · 资源编号 · 原件定位</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>图片、表格和语音都要有可搜索的内容，也要能回到原件。比如语音存转写和时间戳，图片存识别文字和页码。检索命中后通过资源编号找到原始位置。</p></div><div class="pro"><h3>专业详解</h3><p>图片用 OCR、说明或多模态向量，表格保留结构并生成文本索引，语音用带时间戳的转写。使用 asset_id 与 chunk_id、页码/坐标/时间轴关联，展示时走受权原件链接并标出证据位置。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-5"><h2><span>八股文</span>GraphRAG 与知识图谱</h2><details class="question" data-star="0" data-num="45" id="q0-45">
+<summary><span class="number">45<span></span></span><span>GraphRAG 解决什么问题？相比纯向量 RAG，它的优势和代价分别是什么？什么业务值得上图谱？</span><i></i></summary>
+<div class="answer"><div class="cue">实体关系 · 多跳查询 · 维护成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>图谱适合需要跨文档追踪关系的问题。比如从供应商查到零件，再查受影响的产品。它能把多步关系串起来，但抽取和维护成本较高，单条制度查询通常先用文本检索。</p></div><div class="pro"><h3>专业详解</h3><p>GraphRAG 用实体、关系或社区摘要提供跨文档连接与全局主题视图，适合关系密集、多跳和全局汇总。抽取、对齐、增量维护和查询有成本，错误边会放大。单条制度问答先用文本 RAG，再用多跳评测决定是否投资图。</p></div>
+</div></details><details class="question" data-star="0" data-num="46" id="q0-46">
+<summary><span class="number">46<span></span></span><span>知识图谱怎么构建？实体和关系怎么抽取？出现同名实体、不同表述时怎么做对齐与消歧？</span><i></i></summary>
+<div class="answer"><div class="cue">实体抽取 · 唯一标识 · 消歧</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先确定要抽取哪些实体和关系，再给每条关系保留原文依据。遇到同名实体，优先看统一编号，再比别名、属性和上下文。不确定的先保留为两个实体，交给业务复核。</p></div><div class="pro"><h3>专业详解</h3><p>设计允许的实体类型和关系，抽取时保留原文证据、时间和来源。先查统一业务 ID，再做别名、属性和上下文匹配。高风险低置信合并人工复核，并支持撤销、版本化和对账。</p></div>
+</div></details><details class="question" data-star="0" data-num="47" id="q0-47">
+<summary><span class="number">47<span></span></span><span>什么类型的问题该路由到图谱检索而不是纯文本 RAG？多跳跳数怎么定，跳太深会遇到什么性能问题？</span><i></i></summary>
+<div class="answer"><div class="cue">关系意图 · 跳数 · 限制分支</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>从属关系、依赖链和影响范围这类问题，我会优先查图谱。先从一两跳开始，限制关系类型和分支数量，证据不足再往外扩。跳数太深会让候选量和错误一起放大。</p></div><div class="pro"><h3>专业详解</h3><p>涉及从属链、影响范围、兼容依赖等先路由到图。常见起步先查一两跳，按关系类型、时间和权限剪枝，限分支及候选，再根据证据缺口扩展。跳深会组合爆炸，边错误也会被多跳积累。</p></div>
+</div></details><details class="question" data-star="0" data-num="48" id="q0-48">
+<summary><span class="number">48<span></span></span><span>图谱召回和向量召回的结果怎么统一融合、怎么去重？两边的权重怎么分配？</span><i></i></summary>
+<div class="answer"><div class="cue">路径回源 · 统一排序 · 按题型评测</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会把图谱路径和文本结果都映射回原始证据，按来源去重。再结合关系是否成立、文本是否相关进行排序。普通问答和多跳问题分开评估，分别确定两路权重。</p></div><div class="pro"><h3>专业详解</h3><p>把节点和路径回指原始段落，统一成带来源与路径解释的证据记录，用稳定 ID 去重。对路径打分看实体一致性、关系约束和时间，再同文本候选融合。按单跳、多跳和全局问题分组调参，评估图谱缺边的降级效果。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-6"><h2><span>八股文</span>Agent 概念与范式</h2><details class="question" data-star="1" data-num="49" id="q0-49">
+<summary><span class="number">49<span>★</span></span><span>你怎么定义 Agent？它和 Chatbot、固定工作流、传统脚本的本质区别到底在哪？</span><i></i></summary>
+<div class="answer"><div class="cue">目标 · 自主决策 · 环境反馈</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Agent 是能围绕目标，根据当前状态选择下一步动作的系统。固定工作流通常提前规定顺序，Agent 可以看完检索结果再决定补查、澄清还是结束。它能做什么仍由程序控制。</p></div><div class="pro"><h3>专业详解</h3><p>我把 Agent 定义为在给定目标和受控环境里，能根据当前状态选择下一步行动、观察结果并继续或结束的系统。Chatbot 可以纯回答，固定工作流由开发者预先定义控制流，脚本执行确定指令，Agent 把部分运行时决策交给模型。</p><p>是否用了聊天界面、多个模型或向量库都不是判断依据。在制度助手里固定检索一次是工作流，根据证据缺口决定是否补检才是受限的 Agent 行为。授权、预算和结束条件仍由执行层控制。</p></div><aside><b>追问　能调工具就算 Agent 吗？</b><p>如果每次都按写好的顺序调同样两个工具，决策还是程序做的。要看模型到底能选什么、什么时候停，以及哪些动作必须由程序批准。</p></aside>
+</div></details><details class="question" data-star="0" data-num="50" id="q0-50">
+<summary><span class="number">50<span></span></span><span>一个能真正跑起来的 Agent 至少要有哪几个组件（模型、工具、记忆、规划、执行循环、护栏）？缺哪个会最先崩？</span><i></i></summary>
+<div class="answer"><div class="cue">任务状态 · 行动循环 · 安全边界</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>一个最小可用的 Agent 要记住任务进度，能选择和执行动作，再根据结果决定是否继续。长期记忆按需要增加，但权限、异常处理和退出条件从第一版就要有。</p></div><div class="pro"><h3>专业详解</h3><p>最小闭环要有任务目标和状态、能选行动的控制器、工具执行与观察、可结束的循环。规划和长期记忆按任务复杂度加。工具契约和错误处理先做好，权限与资源预算由执行器强制校验。</p></div>
+</div></details><details class="question" data-star="1" data-num="51" id="q0-51">
+<summary><span class="number">51<span>★</span></span><span>ReAct 的原理是什么？Thought、Action、Observation 循环怎么实现，模型怎么判断该输出工具调用还是最终答案？</span><i></i></summary>
+<div class="answer"><div class="cue">判断 → 行动 → 观察</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>ReAct 把决策和执行交替进行。模型判断还缺什么信息，发出工具调用，程序执行后把结果传回，模型再决定下一步。比如查到一般报销标准后，发现外派人员另有规定，就继续补查。</p></div><div class="pro"><h3>专业详解</h3><p>ReAct 交替进行下一步决策、工具调用和观察。模型返回结构化 tool call 或终答，运行器校验并执行工具、把观察按调用 ID 放回上下文，再调用模型。终答也要满足证据、格式和状态条件。 <a target="_blank" rel="noreferrer" href="https://arxiv.org/abs/2210.03629">ReAct 论文 ↗</a></p><p>线上追踪记录可见决策依据、动作、结果与开销，避免依赖或存储逐字的内部思维链。检索空结果、参数错误、超时应编码成不同观察，分别允许改写、纠参或结束。ReAct 会逐步增加串行开销，需预算和判重。</p></div><aside><b>追问　程序怎么知道该调工具还是结束？</b><p>模型会返回工具名和参数，或者给出最终回答。程序看到工具请求就先验权限和参数，执行后把结果传回去。要结束时还得检查任务是否完成、证据是否够。</p></aside>
+</div></details><details class="question" data-star="0" data-num="52" id="q0-52">
+<summary><span class="number">52<span></span></span><span>Plan-and-Execute 和 ReAct 的核心差异是什么？什么业务该选哪个，能不能组合使用？</span><i></i></summary>
+<div class="answer"><div class="cue">逐步决策 · 预先规划 · 局部调整</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>ReAct 根据每一步反馈决定下一步，适合路径不确定的短任务。Plan-and-Execute 先拆计划，再执行，适合多阶段任务。写报告时可以先列章节，每个章节再根据证据补查。</p></div><div class="pro"><h3>专业详解</h3><p>ReAct 边执行边决定，适合短任务和环境反馈多的场景。Plan-and-Execute 先构建有依赖的步骤计划，再分派执行，利于复杂任务并行与进度跟踪。可先做粗计划，局部节点用 ReAct，失败按预算重规划。</p></div>
+</div></details><details class="question" data-star="0" data-num="53" id="q0-53">
+<summary><span class="number">53<span></span></span><span>Reflection（反思）机制怎么设计？怎么避免它把错误结论越反思越自信？</span><i></i></summary>
+<div class="answer"><div class="cue">外部依据 · 针对性修正 · 停止条件</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>反思要有可验证的依据，比如引用是否支持结论、单元测试是否通过。只针对明确错误重做，再比较修改前后结果。没有新增证据或连续没有改善就停止。</p></div><div class="pro"><h3>专业详解</h3><p>先定义外部可验证的检查项，如引用是否支持结论、测试能否通过、字段是否齐全。反思只针对明确错误重做，保留原结果做比较，设轮次和收益门槛。单个模型改写自己的说法无法提供独立证据。</p></div>
+</div></details><details class="question" data-star="1" data-num="54" id="q0-54">
+<summary><span class="number">54<span>★</span></span><span>Agent 陷入死循环怎么办？循环上限、状态判重、终止条件、预算控制分别怎么设计？</span><i></i></summary>
+<div class="answer"><div class="cue">预算上限 · 重复检测 · 进展判断</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会限制调用次数、时间和 token 预算，同时记录工具参数和返回的证据编号。即使模型换了问法，只要连续拿不到新信息，也应该停止，说明缺口或转人工。</p></div><div class="pro"><h3>专业详解</h3><p>每轮扣记节点步数、墙钟、token 和工具预算。对工具名、规范化参数、授权范围及证据版本做指纹；只在环境状态改变或明确可重试时放行。以任务完成、证据已足、无进展或预算耗尽作为终止。</p><p>同一检索换了语序也可能重复，可结合证据 ID 增量发现停滞。读取超时的有限重试与写入结果未知要分开处理。写入先查幂等键或结果，结束时返回已有证据、缺口或转人工。</p></div><aside><b>追问　工具超时能直接再来一次吗？</b><p>查资料可以在时限内少量重试。创建工单超时，有可能后台已经建好了，得先按业务编号查结果，否则就可能建出两张单。</p></aside>
+</div></details><details class="question" data-star="0" data-num="55" id="q0-55">
+<summary><span class="number">55<span></span></span><span>什么时候该用 Agent，什么时候一个固定工作流甚至一个脚本就够了？判断标准是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">路径确定性 · 错误代价 · 实际收益</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>步骤完全固定时用脚本，分支明确时用工作流。只有下一步依赖非结构化反馈、难以提前列全时，才让 Agent 决策。上线前还要对比成功率、延迟和人工介入成本。</p></div><div class="pro"><h3>专业详解</h3><p>输入、步骤和异常分支可枚举时用脚本或工作流，便于测试、成本预算和复盘。任务路径依赖非结构化观察且预写分支代价高时，引入受控 Agent。用固定流程做基线，比较端到端成功、代价和人工介入，能局部用 Agent 就局部用。</p></div>
+</div></details><details class="question" data-star="0" data-num="56" id="q0-56">
+<summary><span class="number">56<span></span></span><span>规则和模型的边界怎么划？哪些环节必须交给确定性代码而不能交给大模型？</span><i></i></summary>
+<div class="answer"><div class="cue">语义理解 · 规则校验 · 动作执行</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我让模型理解意图、提取字段和解释结论，程序负责权限、金额计算、审批和实际执行。比如模型可以提取出差天数，能报多少钱要由业务规则计算。</p></div><div class="pro"><h3>专业详解</h3><p>模型做意图理解、证据整理、备选计划。鉴权、金额计算、业务约束、SQL 作用域、幂等、审批与审计交给代码。把模型输出当成候选，在边界转成有类型的数据并验证。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-7"><h2><span>八股文</span>多 Agent 与 LangGraph 编排</h2><details class="question" data-star="1" data-num="57" id="q0-57">
+<summary><span class="number">57<span>★</span></span><span>LangChain 和 LangGraph 的区别是什么？什么场景该用哪个，两者能不能共存？</span><i></i></summary>
+<div class="answer"><div class="cue">组件调用 · 状态编排 · 断点恢复</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>LangChain 便于接入模型、工具和检索，LangGraph 更适合管理有状态的流程。简单问答用现成组件就够了。涉及条件分支、人工审批或中断恢复时，我会用图来控制流程，两者可以组合。</p></div><div class="pro"><h3>专业详解</h3><p>LangChain 提供模型、消息、工具、检索等抽象，也有较高层的 Agent API。LangGraph 用有状态图组织节点、分支、循环、检查点与中断恢复。短链和标准工具循环优先简单接口，遇到分支恢复与人工审批再显式建图，两者可组合。</p><p>一个节点用 LangChain 调模型或检索，图负责何时进入该节点以及失败往哪里。检查点保存编排状态，外部写操作靠业务幂等，不能因用了图就承诺只执行一次。 <a target="_blank" rel="noreferrer" href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph 持久化文档 ↗</a></p></div><aside><b>追问　两者会一起用吗？</b><p>会。图里的某一步可以用 LangChain 调模型，什么时候走这一步、失败后去哪儿由图控制。恢复任务时，已经发出去的工单还要单独防重复。</p></aside>
+</div></details><details class="question" data-star="0" data-num="58" id="q0-58">
+<summary><span class="number">58<span></span></span><span>LangGraph 的核心运行机制是什么？State、Node、Edge、Checkpoint 各自承担什么职责？状态是怎么合并更新的？</span><i></i></summary>
+<div class="answer"><div class="cue">状态 · 节点 · 条件边 · 快照</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>State 保存任务数据，Node 完成具体操作，Edge 决定下一步，Checkpoint 用来恢复进度。多个节点同时写同一字段时，需要明确合并规则，比如把不同来源的证据按编号去重。</p></div><div class="pro"><h3>专业详解</h3><p>State 定义字段和 reducer，Node 读取状态并返回局部更新，Edge 表示固定或条件路由。图按 super-step 推进，可并行节点的更新通过 reducer 合并。需追加或去重的字段显式定义 reducer，并行写同一个无 reducer 字段会冲突。Checkpointer 关联线程持久化运行状态。 <a target="_blank" rel="noreferrer" href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph 持久化文档 ↗</a></p></div>
+</div></details><details class="question" data-star="1" data-num="59" id="q0-59">
+<summary><span class="number">59<span>★</span></span><span>Supervisor、星型、流水线、自由协同这几种多 Agent 结构有什么区别？你的项目用哪种，为什么？</span><i></i></summary>
+<div class="answer"><div class="cue">调度权 · 协作路径 · 权限边界</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Supervisor 由主管动态分工，星型强调中心协调，流水线按阶段交接，自由协同允许角色直接沟通。制度问答的路径比较稳定，我会用中心分流，只有缺证据时才让模型决定是否补检。</p></div><div class="pro"><h3>专业详解</h3><p>Supervisor 根据上下文调度专长角色，星型也用中央枢纽，但枢纽可以只是确定性分发。流水线强调阶段先后，自由协同允许角色直接交换与接力。它们可嵌套，项目里要讲谁决定路由、谁能回跳、谁批准写操作。</p><p>制度助手可用中心路由＋固定流程，只在证据不足时有限补检。更开放任务可让主管调度专家，但要承担串行开销和全局判断故障。角色数量由独立权限、能力和评测决定。</p></div><aside><b>追问　为什么不让大家自由讨论？</b><p>两路查资料可以并行，最后统一核对就够了。多一轮讨论就多一轮等待，还可能传错信息。只有角色确实需要互相修正时，我才会加讨论环节。</p></aside>
+</div></details><details class="question" data-star="0" data-num="60" id="q0-60">
+<summary><span class="number">60<span></span></span><span>多 Agent 之间上下文怎么传递？传全量上下文会有什么问题（信息爆炸、角色混淆），怎么解决？</span><i></i></summary>
+<div class="answer"><div class="cue">最小上下文 · 结构化交接 · 按需回取</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>多个 Agent 之间，我会传目标、约束、证据编号和待解决的问题。需要原文时再按权限读取。这样能减少重复输入，也能避免旧对话和其他角色的指令影响当前任务。</p></div><div class="pro"><h3>专业详解</h3><p>把目标、约束和证据 ID 定义成输入输出契约，节点只接收所需状态，原资料按 ID 以当前授权回取。全量转发会增加 token、让过期决策干扰当前节点，并扩大数据暴露面。贯穿共享任务 ID、版本和来源。</p></div>
+</div></details><details class="question" data-star="0" data-num="61" id="q0-61">
+<summary><span class="number">61<span></span></span><span>多个 Agent 给出互相冲突的结论时，冲突消解逻辑怎么设计？靠置信度够不够？</span><i></i></summary>
+<div class="answer"><div class="cue">来源权威性 · 适用范围 · 人工仲裁</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>两个 Agent 意见不同，我先查来源、版本和适用条件。数值能重算就用程序重算。模型自报的置信度只能参考，关键冲突仍无法解决时保留双方证据交给人。</p></div><div class="pro"><h3>专业详解</h3><p>先比可验证性、证据来源、版本和适用范围。结构化事实用确定性校验，语言结论可用独立裁判辅助，但置信度须用标注校准。高风险冲突保留分歧、给证据并交人工。</p></div>
+</div></details><details class="question" data-star="0" data-num="62" id="q0-62">
+<summary><span class="number">62<span></span></span><span>LangGraph 里动态路由（条件边）怎么实现？路由判断依据什么，误路由怎么兜底？</span><i></i></summary>
+<div class="answer"><div class="cue">状态判断 · 有限分支 · 误路由处理</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>动态路由根据当前状态选择下一节点。明确条件用规则判断，语义模糊时让模型从有限标签里选。标签无效或信息不足就澄清，并记录误路由样本做回归。</p></div><div class="pro"><h3>专业详解</h3><p>用条件边根据状态返回有限分支标签，优先确定性字段，歧义时用受约束的模型分类。未知标签、低置信度和缺字段走澄清或人工。为每条路径留可回放样本、混淆矩阵和默认归宿。</p></div>
+</div></details><details class="question" data-star="0" data-num="63" id="q0-63">
+<summary><span class="number">63<span></span></span><span>工作流的断点续跑怎么实现？Checkpoint 在什么时机落盘、存在哪、进程崩了怎么找到最新快照恢复？</span><i></i></summary>
+<div class="answer"><div class="cue">持久化 · 线程标识 · 幂等</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>断点续跑要把任务状态保存到进程外。恢复时根据线程标识找到最近成功的快照，按对应流程版本继续执行。已经调用过的外部操作，还要通过业务编号防止重复执行。</p></div><div class="pro"><h3>专业详解</h3><p>配置持久化 checkpointer，以 thread_id 和授权范围定位最新可用快照。LangGraph 在 super-step 边界保存 checkpoint，具体可恢复点还取决于持久化模式和版本。恢复时固定图版本，外部动作使用幂等键，避免重放重复副作用。 <a target="_blank" rel="noreferrer" href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph 持久化文档 ↗</a></p></div>
+</div></details></section>
+<section data-type="0" id="s0-8"><h2><span>八股文</span>记忆与上下文工程</h2><details class="question" data-star="1" data-num="64" id="q0-64">
+<summary><span class="number">64<span>★</span></span><span>短期记忆和长期记忆怎么分层？分别存什么内容、为什么选对应的存储介质（Redis / MySQL / 向量库）？</span><i></i></summary>
+<div class="answer"><div class="cue">会话状态 · 长期事实 · 语义检索</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>短期记忆保存当前对话和任务进度，长期记忆保存用户确认过的偏好和稳定事实。Redis 适合热点状态，MySQL 方便更新和追溯，向量库帮助按语义找回相关记忆。</p></div><div class="pro"><h3>专业详解</h3><p>短期是当前任务近期对话、未完成步骤和工具摘要；长期是经授权确认的偏好、稳定事实和可复用经验。Redis 适合带 TTL 的热点状态，MySQL 做可更新可审计的事实源，向量库做模糊召回的派生索引。</p><p>长期记忆记录来源、用户、版本、时间、置信和有效期。用户修改偏好时以新显式事实覆盖并同步撤销索引。读取向量结果需回查权限和有效性。关键恢复状态用持久化存储，不能只靠带 TTL 的缓存。</p></div><aside><b>追问　用户改主意了怎么办？</b><p>先把正式记录改掉，旧记录标成失效，再更新缓存和向量索引。即使旧内容一时还能搜到，使用前也得回到正式记录确认它还有效。</p></aside>
+</div></details><details class="question" data-star="0" data-num="65" id="q0-65">
+<summary><span class="number">65<span></span></span><span>用户画像怎么建模？标签怎么产出、怎么随用户行为迭代更新？更新频率凭什么定？</span><i></i></summary>
+<div class="answer"><div class="cue">显式偏好 · 行为信号 · 更新周期</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>用户明确表达的偏好可以及时更新，行为推断要看一段时间的趋势。我会记录每个标签的来源、时间和可信程度，避免一次偶然点击就改变长期画像。</p></div><div class="pro"><h3>专业详解</h3><p>画像用带作用域的字段和标签，区分明确偏好、观察信号与模型推断。写入保留出处、时间和可撤销性。明确更新即时生效，消费行为可按事件和时间窗聚合。频率用变化速率、业务收益和成本验证，避免偶发行为覆写真实偏好。</p></div>
+</div></details><details class="question" data-star="0" data-num="66" id="q0-66">
+<summary><span class="number">66<span></span></span><span>记忆冲突怎么仲裁？时间衰减、置信度、逻辑删除分别怎么设计？用户&quot;先说过喜欢、后来明确戒掉&quot;这种怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">作用范围 · 新旧优先级 · 失效处理</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>记忆冲突时先确认说的是不是同一场景。同一范围内，最新的明确声明优先于旧推断。比如用户说已经戒咖啡，就立即停用旧偏好，时间衰减主要用于不确定的行为信号。</p></div><div class="pro"><h3>专业详解</h3><p>显式新声明优先于旧的推断，把旧记录标为 superseded 并保留审计；软信号才用时间衰减和多证据置信。需区分作用域，例如“工作出差不坐红眼航班”不等于所有出行。召回端查询当前有效事实。</p></div>
+</div></details><details class="question" data-star="0" data-num="67" id="q0-67">
+<summary><span class="number">67<span></span></span><span>什么是&quot;记忆中毒&quot;？怎么防止模型编造的错误信息写进长期记忆，已经写进去了怎么清洗？</span><i></i></summary>
+<div class="answer"><div class="cue">可信来源 · 写入审核 · 清理派生数据</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>记忆中毒是错误或恶意内容进入长期记忆，持续影响后续回答。写入前我会核对来源和权限，高影响内容需要确认。发现错误后还要同步修正缓存、向量索引和摘要。</p></div><div class="pro"><h3>专业详解</h3><p>记忆中毒是错误、注入或低信任内容变成持久上下文。限制允许写入的字段、来源和权限，让用户确认高影响记忆；生成文本只当候选。清洗时按版本与来源撤销，重建索引并清理派生摘要，回放受影响会话。</p></div>
+</div></details><details class="question" data-star="1" data-num="68" id="q0-68">
+<summary><span class="number">68<span>★</span></span><span>上下文超出窗口怎么处理？摘要压缩、滑动裁剪、检索式记忆分别什么时候用，触发条件怎么定？</span><i></i></summary>
+<div class="answer"><div class="cue">预留空间 · 最近原文 · 摘要与检索</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会先给回答和工具返回预留空间。最近对话保留原文，较早的关键决定压成摘要，其他历史按需检索。金额、否定条件和用户最终确认的要求单独保留，避免摘要改变含义。</p></div><div class="pro"><h3>专业详解</h3><p>先预留输出和工具预算。最近对话保留原文，陈旧但仍影响任务的决定用结构化摘要，低关联历史裁剪，可复用事实按需检索。触发以模型实际 tokenizer 估算总量，并给并行工具结果留余量。</p><p>摘要保留已确认事实、未解决问题、否定和引用 ID；重要约束单独存储，不能被摘要覆盖。测试跨轮指代、偏好修订和旧授权撤销，同时看任务成功与平均 token。</p></div><aside><b>追问　摘要写错了怎么办？</b><p>金额、否定条件、用户最终确认的选择都留原话或来源编号。有冲突就回看原文。测试时我会专门放一组用户中途改主意的对话，看系统还会不会沿用旧要求。</p></aside>
+</div></details><details class="question" data-star="0" data-num="69" id="q0-69">
+<summary><span class="number">69<span></span></span><span>多轮长对话里怎么避免上下文被污染？多租户、多用户场景下记忆和上下文怎么隔离？</span><i></i></summary>
+<div class="answer"><div class="cue">身份隔离 · 来源分层 · 清除旧状态</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我按租户、用户和会话限定记忆范围，把用户要求、检索资料和工具结果分开。任务变更时撤销旧约束，读取历史时再核对权限，避免旧信息或其他用户内容进入当前对话。</p></div><div class="pro"><h3>专业详解</h3><p>把系统指令、用户消息、检索证据、工具结果分开，明确信任等级和有效期。以租户、用户、会话三层隔离读取、缓存和检查点，检索后复核访问权。长会话保留可撤销的结构化事实，防止旧工具输出污染新任务。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-9"><h2><span>八股文</span>Prompt、Tool、MCP 与 Skill</h2><details class="question" data-star="0" data-num="70" id="q0-70">
+<summary><span class="number">70<span></span></span><span>一个高质量的 Prompt 包含哪几部分（角色、任务、约束、示例、输出格式）？你的迭代优化方法是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">目标 · 约束 · 示例 · 评测</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>提示词要讲清任务目标、可用资料、限制条件和输出格式，容易误解的地方补示例。迭代时固定模型和测试题，每次只改一类指令，看原来的错误有没有减少。</p></div><div class="pro"><h3>专业详解</h3><p>明确目标、输入可信边界、硬约束、输出契约及少量边界例；角色主要提供视角。先用失败样本定基线，每次改一类指令，固定模型与数据跑回归，并记录 prompt 版本和输入输出成本。</p></div>
+</div></details><details class="question" data-star="0" data-num="71" id="q0-71">
+<summary><span class="number">71<span></span></span><span>Few-shot 的原理是什么？示例本身有瑕疵，为什么往往还是有效？什么时候反而会害了模型？</span><i></i></summary>
+<div class="answer"><div class="cue">示例示范 · 标签映射 · 样本偏差</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Few-shot 是用少量示例让模型理解任务规则和输出形式。示例有小瑕疵时，格式信息仍可能有效。但如果标签错了或者样本偏向一类，模型也容易模仿这些偏差。</p></div><div class="pro"><h3>专业详解</h3><p>Few-shot 通过上下文示范输出形态、标签空间和输入到输出的映射。即便细节有瑕疵，格式提示也可能有效；错误标签、分布偏移和顺序偏差也会被模仿。用缺省、零样本和多样化样例做对照。</p></div>
+</div></details><details class="question" data-star="1" data-num="72" id="q0-72">
+<summary><span class="number">72<span>★</span></span><span>怎么保证大模型稳定输出合法 JSON？有哪几种实现路径（提示词约束、JSON mode、Function Calling、语法校验重试），可靠性分别如何？</span><i></i></summary>
+<div class="answer"><div class="cue">结构约束 · 程序校验 · 异常处理</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我把 JSON 稳定性分成三层，语法能解析、字段符合 Schema、值满足业务规则。生成时优先用严格结构约束，收到后再做程序校验。缺字段可以有限重试，截断和拒答要单独处理。</p></div><div class="pro"><h3>专业详解</h3><p>提示词指导外观，JSON mode 一般只约束合法 JSON，约束解码或严格 schema 可约束所支持的字段和类型。Tool Calling 交付结构化调用，但是否严格遵守 schema 取决于接口配置。应用仍要解析、做业务验证和处理拒绝、截断与超时。</p><p>建议保留合法 JSON、schema 合规、业务有效三层指标。例如 amount 是 number 还要查币种、范围和权限。对可修复错误带路径和期望值最多重试有限次数，失败返回可解释状态。 <a target="_blank" rel="noreferrer" href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured Outputs 文档 ↗</a></p></div><aside><b>追问　格式通过了，能直接用吗？</b><p>比如金额是负数，类型虽然是数字，业务上可能不允许。程序还要查范围、币种和权限。缺字段可以告诉模型具体错在哪儿，让它补一次。拒绝回答或输出被截断要单独处理。</p></aside>
+</div></details><details class="question" data-star="0" data-num="73" id="q0-73">
+<summary><span class="number">73<span></span></span><span>Function Calling / Tool Calling 的完整执行流程是什么？模型是怎么在多个工具里做选择的？</span><i></i></summary>
+<div class="answer"><div class="cue">工具定义 · 模型选择 · 执行回填</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>应用先提供可用工具及参数说明，模型根据问题提出调用请求。程序校验权限和参数后执行，再按调用编号把结果传回。模型根据结果继续调用或给出最终答案。</p></div><div class="pro"><h3>专业详解</h3><p>注册工具名、描述、参数 schema，给模型当前授权的候选。模型依据语义与上下文返回名称、参数和调用 ID；服务端验证、执行、按 ID 回传结果，再请求生成或下一步。模型选择有概率性，高风险工具可由确定性路由固定。</p></div>
+</div></details><details class="question" data-star="0" data-num="74" id="q0-74">
+<summary><span class="number">74<span></span></span><span>工具从 8 个涨到上百个、还分多个业务域，怎么避免选错工具和系统提示词爆炸？</span><i></i></summary>
+<div class="answer"><div class="cue">权限过滤 · 业务分流 · 候选工具</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>工具上百个时，我先按用户权限和业务域缩小范围，再选少量相关工具给模型。用途接近的工具写清使用条件。排查选错时先确认正确工具有没有进入候选。</p></div><div class="pro"><h3>专业详解</h3><p>先按租户权限和业务域缩小范围，再按分类或工具检索给少量候选。工具描述强调适用和禁用条件，重名操作用命名空间。评估工具召回和最终选择两级错误，低置信度澄清或回退。</p></div>
+</div></details><details class="question" data-star="1" data-num="75" id="q0-75">
+<summary><span class="number">75<span>★</span></span><span>MCP 是什么？它解决什么问题？和 Function Calling 的本质区别在哪，为什么说它更像&quot;协议&quot;而不是&quot;能力&quot;？</span><i></i></summary>
+<div class="answer"><div class="cue">统一协议 · 模型调用 · 宿主执行</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>MCP 统一应用与外部工具、资源的接入方式。Function Calling 让模型表达想调用什么函数、传哪些参数。两者可以一起用，模型给出调用请求，应用验权后通过 MCP 访问实际服务。</p></div><div class="pro"><h3>专业详解</h3><p>MCP 为 AI 应用与外部服务定义互操作方式，包含参与方、能力发现和调用等。Function Calling 是模型侧表达“想调用哪个函数和参数”的接口，由宿主执行。宿主可以把 MCP 暴露的工具转换成模型可理解的函数定义。</p><p>例如模型输出查制度工具和查询参数，宿主完成鉴权，然后经 MCP 调企业检索服务并回填结果。MCP 连接可以承载资源和提示原语，模型工具调用也可直接落本地函数。权限由宿主和服务端共同执行。 <a target="_blank" rel="noreferrer" href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 架构文档 ↗</a></p></div><aside><b>追问　能举个一起用的例子吗？</b><p>用户问出差标准，模型先给出函数名和城市，宿主检查权限后通过 MCP 去问公司的检索服务，再把结果交给模型。工具就在本地时，程序也可以直接调函数。</p></aside>
+</div></details><details class="question" data-star="0" data-num="76" id="q0-76">
+<summary><span class="number">76<span></span></span><span>MCP 的 Client-Server 架构怎么运转？tools、resources、prompts 三种原语分别是什么？鉴权怎么做？</span><i></i></summary>
+<div class="answer"><div class="cue">客户端 · 服务端 · 能力发现</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>宿主应用通过 MCP 客户端连接服务端，了解对方提供哪些能力。Tools 是可调用的操作，Resources 是可读取的资料，Prompts 是可复用的提示模板。访问时还要验证身份和授权范围。</p></div><div class="pro"><h3>专业详解</h3><p>宿主管理 MCP client 并与服务端交换可用能力，按规范版本发现供其使用的原语。Tools 是可调用操作，resources 是可读上下文，prompts 是可复用模板。远程 HTTP 按相应授权规范处理身份、scope 和受众；本地 stdio 依进程边界和最小权限。 <a target="_blank" rel="noreferrer" href="https://modelcontextprotocol.io/docs/learn/architecture">MCP 架构文档 ↗</a></p></div>
+</div></details><details class="question" data-star="1" data-num="77" id="q0-77">
+<summary><span class="number">77<span>★</span></span><span>Skill 是什么？它和 Prompt、Tool、MCP 的区别在哪？为什么说 Skill 更省 token？</span><i></i></summary>
+<div class="answer"><div class="cue">操作流程 · 工具依赖 · 按需加载</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Skill 把一类任务的步骤、约束、脚本和模板组织起来。提示词描述要求，工具执行动作，MCP 负责统一接入。先加载技能简介，用到时再读取详细步骤，才能节省上下文。</p></div><div class="pro"><h3>专业详解</h3><p>Skill 是带元数据、指令和可选脚本、参考资料的能力包。Prompt 是一段指令，Tool 暴露可调用操作，MCP 规范外部能力的接入方式。Skill 可以告诉 Agent 何时调用工具、如何校验并交付。</p><p>省 token 来自渐进加载，先给模型名称和描述，匹配后再读正文，按需读取参考或执行脚本。若实现把所有技能正文预先拼进去就没有这个收益。版本化正文、依赖与验收样例，衡量触发正确率和任务 token。 <a target="_blank" rel="noreferrer" href="https://agentskills.io/home">Agent Skills 规范概览 ↗</a></p></div><aside><b>追问　为什么能省 token？</b><p>可以先只给模型看技能名称和简介。要写周报时才读详细步骤，需要模板时再加载模板。要是每次把所有手册全文都放进去，这部分开销就省不下来。</p></aside>
+</div></details><details class="question" data-star="0" data-num="78" id="q0-78">
+<summary><span class="number">78<span></span></span><span>MCP 在安全上有哪些风险点（越权写操作、提示词注入、工具投毒）？分别怎么防？</span><i></i></summary>
+<div class="answer"><div class="cue">最小权限 · 不可信内容 · 版本审查</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>接入 MCP 时，我把读写权限分开，敏感操作先确认。工具返回的内容只作为数据使用，不能直接改变执行权限。服务来源、工具描述和版本发生变化时也要重新核验。</p></div><div class="pro"><h3>专业详解</h3><p>服务端独立做 authz，区分读写工具、令牌最小权限且限定受众。工具描述及返回当不可信数据，允许名单、版本固定并审查变更。高风险写操作按人确认、参数校验、幂等与审计执行。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-10"><h2><span>八股文</span>工程实践</h2><details class="question" data-star="0" data-num="79" id="q0-79">
+<summary><span class="number">79<span></span></span><span>SSE、WebSocket、轮询有什么区别？大模型流式输出你会选哪个，后端怎么实现、前端怎么接？</span><i></i></summary>
+<div class="answer"><div class="cue">单向推送 · 双向通信 · 流式返回</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>一般聊天主要是服务端持续返回文本，我会选 SSE。前端收到一段就追加显示，完成和错误单独发事件。需要双方实时发送数据时用 WebSocket，低频状态查询可以用轮询。</p></div><div class="pro"><h3>专业详解</h3><p>轮询最简单但有空请求和延时；SSE 是 HTTP 单向事件流；WebSocket 支持双向。普通文本流用 SSE，POST 流可用 fetch 逐块解析，原生 EventSource 一般用 GET。定义 delta、done、error、心跳和请求 ID，禁代理缓冲并处理客户端取消或重连。</p></div>
+</div></details><details class="question" data-star="1" data-num="80" id="q0-80">
+<summary><span class="number">80<span>★</span></span><span>LLM 缓存（prompt cache / 语义缓存）怎么设计才能提高命中率？为什么要求系统提示词前缀保持稳定？</span><i></i></summary>
+<div class="answer"><div class="cue">精确前缀 · 语义复用 · 失效条件</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>前缀缓存复用相同开头的计算结果，所以固定指令放前面，动态问题放后面。语义缓存直接复用答案，命中前还要核对权限、资料版本和关键条件，防止相似问题拿到错误答案。</p></div><div class="pro"><h3>专业详解</h3><p>精确前缀缓存复用相同 token 前缀的计算，系统指令、示例和工具定义放稳定前部，用户、日期与检索内容放后。语义缓存复用结果，只用于语义相近且作用域、版本和时效一致的低风险查询。</p><p>规范化模板、工具顺序和序列化，对齐模型及租户隔离。答案缓存按知识库版本、权限、语言、提示版本分区，抽样检查相似查询误命中。精确缓存记命中 token 和 TTFT，语义缓存记正确命中、陈旧率、回退比例。</p></div><aside><b>追问　两个问题很像就能共用答案吗？</b><p>比如同一句“出差能报多少”，所属公司不同、城市不同，答案都可能不同。我会先核对权限、制度版本和关键条件，再看语义相似度，还要抽查有没有用错旧答案。</p></aside>
+</div></details><details class="question" data-star="0" data-num="81" id="q0-81">
+<summary><span class="number">81<span></span></span><span>缓存穿透、击穿、雪崩分别是什么？在大模型应用里分别对应什么现象，怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">穿透 · 击穿 · 雪崩</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>反复查不存在的数据是穿透，可以短暂缓存空结果。单个热点过期是击穿，让一个请求负责重建。大量缓存同时失效是雪崩，可以错开过期时间，加限流和降级。</p></div><div class="pro"><h3>专业详解</h3><p>穿透是不存在的知识反复访问，可短 TTL 缓存负结果。击穿是热点过期请求同时重算，用 singleflight 或受控的旧值。雪崩是批量过期或缓存故障，做 TTL 抖动、限流、队列和降级。权限敏感结果不得以旧缓存兜底。</p></div>
+</div></details><details class="question" data-star="0" data-num="82" id="q0-82">
+<summary><span class="number">82<span></span></span><span>Redis 和 MySQL 的数据一致性怎么保证？延迟双删、订阅 binlog、先更库后删缓存分别适合什么场景？</span><i></i></summary>
+<div class="answer"><div class="cue">数据库提交 · 缓存失效 · 失败补偿</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>常用做法是先更新数据库，再删除旧缓存。删除失败要重试，并发读回填旧值时可延迟再删或订阅变更日志。对必须立即读到最新值的操作，我会直接查权威数据源。</p></div><div class="pro"><h3>专业详解</h3><p>Cache-aside 常用先提交数据库再删缓存，仍需面对并发读回填和删失败。用 TTL、版本校验和可靠失效事件缩小窗口。延迟双删是补偿手段，订阅 binlog 或事务 outbox 更便于可靠重试与对账。强一致关键读查主库。</p></div>
+</div></details><details class="question" data-star="0" data-num="83" id="q0-83">
+<summary><span class="number">83<span></span></span><span>Celery、RabbitMQ、Kafka 的定位有什么区别？任务幂等、重复扣费、消息不丢分别怎么保证？</span><i></i></summary>
+<div class="answer"><div class="cue">任务调度 · 消息传递 · 业务幂等</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Celery 管后台任务，RabbitMQ 负责消息投递，Kafka 适合保留和回放事件。消息可能重复，所以消费者要按业务编号去重，处理成功再确认。扣费结果不明确时先对账。</p></div><div class="pro"><h3>专业详解</h3><p>Celery 是任务执行框架，RabbitMQ 偏投递和确认，Kafka 是可保留与重放的分区事件日志。业务先用同事务 outbox 保存事件，消费者完成落库再 ack，按任务键去重。扣费再加账本唯一键和上游幂等键，对未知结果对账，死信可审核重放。</p></div>
+</div></details><details class="question" data-star="0" data-num="84" id="q0-84">
+<summary><span class="number">84<span></span></span><span>Redis 的过期键删除策略有哪些（定时、惰性、定期）？全盘扫描过期键有什么问题？</span><i></i></summary>
+<div class="answer"><div class="cue">惰性删除 · 主动采样 · 延迟</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Redis 在访问过期键时清理它，也会定期抽样清理。这样兼顾内存释放和响应速度。逐个键设定时器开销较大，全库扫描又可能拖慢正常请求。</p></div><div class="pro"><h3>专业详解</h3><p>Redis 常规过期处理结合访问时惰性检查和后台主动采样。理论上逐键定时最及时，但调度多，扫全库会抢 CPU 并影响请求尾延迟。区分过期与内存淘汰，监控过期数、内存及 CPU。</p></div>
+</div></details><details class="question" data-star="0" data-num="85" id="q0-85">
+<summary><span class="number">85<span></span></span><span>接口的限流、熔断、降级怎么设计？大模型超时或限流后怎么兜底，用户看到什么？</span><i></i></summary>
+<div class="answer"><div class="cue">限制流量 · 暂停调用 · 提供替代</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>限流保护入口，熔断避免持续请求故障服务，降级保证用户还能获得部分结果。比如模型连续超时，可以暂时只展示核实过的原文，并明确说明自动总结未完成。</p></div><div class="pro"><h3>专业详解</h3><p>按租户和模型池做请求、token 并发限额。瞬态错在剩余期限内退避重试，熔断按错误率和超时打开，再用半开探测。低风险可回退小模型或已有证据，高风险返回暂不能完成，写入结果未知则进入查询与对账状态。</p></div>
+</div></details><details class="question" data-star="0" data-num="86" id="q0-86">
+<summary><span class="number">86<span></span></span><span>线上服务内存占用高、疑似泄漏，你的排查思路是什么？会用哪些工具，怎么定位到具体代码？</span><i></i></summary>
+<div class="answer"><div class="cue">复现增长 · 内存快照 · 回归验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先在稳定负载下观察请求结束后内存是否回落。再比较不同时间的分配快照，定位持续增长的对象和代码位置。如果 Python 堆稳定，进程内存仍在涨，就继续查底层库和映射。</p></div><div class="pro"><h3>专业详解</h3><p>先看 RSS、堆、对象数和请求量，用稳定负载与空闲期区分增长是否可回落。用 tracemalloc 比较 Python 分配栈，检查任务队列、未关闭连接和无界缓存；Python 堆稳定但 RSS 增长时看原生库、进程副本、分配器和映射。修复后复跑同样负载。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-11"><h2><span>八股文</span>Python 基础</h2><details class="question" data-star="1" data-num="87" id="q0-87">
+<summary><span class="number">87<span>★</span></span><span>Python 的进程、线程、协程有什么区别？GIL 对多线程有什么限制，为什么 IO 密集场景多线程仍然有效？</span><i></i></summary>
+<div class="answer"><div class="cue">进程隔离 · 线程共享 · 协程让出</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>进程有独立内存，线程共享进程资源，协程在等待时主动让出执行机会。启用 GIL 的 CPython 对纯 Python 多线程计算有限制，但等网络时通常会释放锁，所以 I/O 密集任务仍能受益。</p></div><div class="pro"><h3>专业详解</h3><p>进程地址空间独立，可并行跑 CPU 任务，IPC 成本较高。线程共享内存，切换由操作系统管理。在启用 GIL 的 CPython 中，同一解释器通常只执行一个线程的 Python 字节码；阻塞 I/O 或释放 GIL 的扩展给其他线程机会。协程在 await 处协作切换，适合大量支持异步的 I/O。</p><p>异步模型网关用异步客户端，只有同步 I/O SDK 时用有界线程池，纯 Python CPU 密集任务考虑进程池。区分可选 free-threaded 构建与实际部署，阻塞函数放进协程仍会拖住事件循环。</p></div><aside><b>追问　有 GIL，为什么多线程请求接口还能快？</b><p>线程等网络时通常会释放 GIL，另一个线程就能干活。大量网络请求可用协程或线程池，纯 Python 的重计算可以考虑多进程。</p></aside>
+</div></details><details class="question" data-star="0" data-num="88" id="q0-88">
+<summary><span class="number">88<span></span></span><span>在 async 函数里写 time.sleep 会发生什么？正确的写法是什么，为什么？</span><i></i></summary>
+<div class="answer"><div class="cue">阻塞线程 · 让出事件循环</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>在异步函数里调用 time.sleep，会阻塞事件循环所在的线程，其他请求也会受影响。用 await asyncio.sleep 可以在等待时让出执行机会。阻塞式 I/O 可以交给线程池。</p></div><div class="pro"><h3>专业详解</h3><p>time.sleep 会阻塞执行它的线程，事件循环通常也被卡住。用 await asyncio.sleep(...) 让出调度。对阻塞同步 I/O 用 asyncio.to_thread 或线程池，并给并发、超时与取消传播设边界。</p></div>
+</div></details><details class="question" data-star="0" data-num="89" id="q0-89">
+<summary><span class="number">89<span></span></span><span>装饰器和闭包分别是什么？手写一个统计函数耗时的装饰器，并说明它为什么会丢失原函数元信息、怎么修。</span><i></i></summary>
+<div class="answer"><div class="cue">闭包 · 包装函数 · 保留元信息</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>装饰器通过包装函数增加功能，闭包让包装函数记住原函数。计时用单调时钟，在 finally 里记录耗时，确保异常时也能统计。用 wraps 保留原函数的名称和说明。</p></div><div class="pro"><h3>专业详解</h3><p>闭包保留外层变量，装饰器以函数为输入并返回包装函数。用 perf_counter 测单调耗时，finally 确保异常时也记录；wraps 把名称、文档和 __wrapped__ 等元信息带过来。异步函数要用 async 包装并 await 原函数，否则只量到创建协程的耗时。</p><pre>from functools import wraps
+from time import perf_counter
+
+def timed(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            print(f&quot;{func.__qualname__}: {perf_counter() - start:.3f}s&quot;)
+
+    return wrapper</pre></div>
+</div></details><details class="question" data-star="0" data-num="90" id="q0-90">
+<summary><span class="number">90<span></span></span><span>深拷贝和浅拷贝的区别是什么？函数默认参数写成可变对象（列表、字典）会有什么坑，为什么？</span><i></i></summary>
+<div class="answer"><div class="cue">嵌套引用 · 递归复制 · 定义时求值</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>浅拷贝只复制外层对象，里面的列表可能仍然共享。深拷贝会递归复制。可变默认参数在函数定义时创建，后续调用可能复用上次的数据，所以我通常用 None，在函数内部初始化。</p></div><div class="pro"><h3>专业详解</h3><p>浅拷贝只复制外层容器，嵌套对象仍共享；deepcopy 递归复制并用 memo 处理引用与循环，某些资源不能直接深拷贝。默认参数在定义时求值，可变默认对象会跨调用复用。用 None 或哨兵并在函数体初始化。</p></div>
+</div></details><details class="question" data-star="0" data-num="91" id="q0-91">
+<summary><span class="number">91<span></span></span><span>生成器和迭代器的区别是什么？实现一个迭代器需要哪两个魔法方法？生成器适合什么场景？</span><i></i></summary>
+<div class="answer"><div class="cue">迭代协议 · yield · 惰性计算</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>迭代器实现 __iter__ 和 __next__，每次取一个值，取完抛出 StopIteration。生成器用 yield 保存执行位置，写起来更简单，适合逐行处理大文件或流式数据。</p></div><div class="pro"><h3>专业详解</h3><p>迭代器实现 __iter__ 返回自身、__next__ 返回下一项或抛 StopIteration。生成器是由 yield 产生的迭代器，解释器保存暂停位置和局部状态。适合大文件、分页数据和流式管道，消费一次后通常不可重来。</p></div>
+</div></details><details class="question" data-star="0" data-num="92" id="q0-92">
+<summary><span class="number">92<span></span></span><span>为什么字典的 key 必须可哈希？list、tuple、dict、set 的底层结构和适用场景分别是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">哈希定位 · 键稳定性 · 容器选择</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>字典通过哈希定位键，所以键的哈希值必须稳定。列表适合动态序列，元组适合固定序列，字典做键值查询，集合做去重和成员判断。元组能否当键还得看内部元素。</p></div><div class="pro"><h3>专业详解</h3><p>哈希表用 hash 找候选位置，等值键必须有相同 hash，并且键的哈希在生命周期内稳定。CPython 的 list 是动态数组，tuple 是不可变序列，元素全可哈希时 tuple 可作键。dict 用哈希表映射键值并保留插入顺序，set 适合成员测试和集合运算。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-12"><h2><span>八股文</span>MySQL 与 Redis</h2><details class="question" data-star="1" data-num="93" id="q0-93">
+<summary><span class="number">93<span>★</span></span><span>InnoDB 为什么用 B+ 树而不是 B 树或哈希索引？一次等值查询和一次范围查询分别是怎么走的？</span><i></i></summary>
+<div class="answer"><div class="cue">高扇出 · 有序叶页 · 范围扫描</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>B+ 树的内部页主要存导航信息，一页能容纳更多分支，所以树比较矮。主键等值查询沿树找到叶页，范围查询找到起点后顺着叶页扫描。它兼顾单条查询和区间查询。</p></div><div class="pro"><h3>专业详解</h3><p>InnoDB 常规索引使用 B+ 树组织。内部页存导航键和指针，页扇出高，树较矮。有序叶页支持顺序扫描。主键等值从根查到聚簇叶页获得整行；范围定位起点后沿叶页顺扫。二级叶页存二级键和主键，需要其他列时再按主键回表。</p><p>哈希适合等值，缺少天然有序范围和排序；B 树把记录分布于内部节点和叶节点，页扇出与顺扫取舍不同。可追问为何有时优化器主动走全表：低选择性、回表多或代价估计偏差。 <a target="_blank" rel="noreferrer" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html">InnoDB 索引类型 ↗</a></p></div><aside><b>追问　哈希和 B 树也能查，为什么选 B+ 树？</b><p>哈希擅长等值，但按日期范围顺着读不方便。B 树内部节点也能放记录，B+ 树上层能留更多空间给导航。走二级索引时，缺的字段还得拿主键回表。</p></aside>
+</div></details><details class="question" data-star="0" data-num="94" id="q0-94">
+<summary><span class="number">94<span></span></span><span>索引失效的常见原因有哪些？联合索引的最左前缀原则怎么理解，怎么用它优化排序？</span><i></i></summary>
+<div class="answer"><div class="cue">最左前缀 · 排序顺序 · 执行计划</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>联合索引按列的先后顺序排列。比如索引是城市加姓名，固定城市后按姓名排就可能直接利用索引。函数、隐式转换和前置通配符可能影响使用，最终看执行计划确认。</p></div><div class="pro"><h3>专业详解</h3><p>联合索引按列顺序排序，常见左前缀可以定位，首个范围之后的列通常不能继续缩小定位区间，仍可能走索引条件下推。对列套函数、隐式类型转换、前置通配符等可能妨碍选择；低选择性可能主动全扫。排序要求前导列等值或排序序列与索引兼容，实看 EXPLAIN。</p></div>
+</div></details><details class="question" data-star="0" data-num="95" id="q0-95">
+<summary><span class="number">95<span></span></span><span>什么是回表？覆盖索引怎么优化查询？线上慢查询你会怎么排查（执行计划、慢日志、索引选择）？</span><i></i></summary>
+<div class="answer"><div class="cue">二级索引 · 回表 · 覆盖索引</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>通过二级索引找到主键后，再去聚簇索引取其他字段，叫回表。所需字段在索引里都有，就能减少这一步。排查慢查询时我会看执行计划、扫描行数、排序和锁等待。</p></div><div class="pro"><h3>专业详解</h3><p>二级索引找到主键再访问聚簇索引即回表，所需列全在索引时可做覆盖查询。先查慢日志、时间窗、参数和实际扫描量，EXPLAIN ANALYZE 对比估计与实际，找回表、排序、锁等待或参数倾斜。加索引后度量读取收益对写入的代价。</p></div>
+</div></details><details class="question" data-star="0" data-num="96" id="q0-96">
+<summary><span class="number">96<span></span></span><span>Redis 有哪些常用数据类型？ZSet 底层是什么结构，为什么范围查询能做到高效？</span><i></i></summary>
+<div class="answer"><div class="cue">数据类型 · 字典查成员 · 跳表查范围</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Redis 常用字符串、哈希、列表、集合、有序集合和消息流。排行榜适合用 ZSet，常规规模下用字典定位成员，用跳表按分数排序。查区间时先定位起点，再顺序读取。</p></div><div class="pro"><h3>专业详解</h3><p>String 用于计数或缓存，Hash 存字段，List 顺序队列，Set 去重，ZSet 排序，Stream 做事件流。较小 ZSet 可用 listpack，常规规模用字典加跳表，字典查成员、跳表做排序；范围输出通常 O(log N+M)，M 是返回量。</p></div>
+</div></details></section>
+<section data-type="0" id="s0-13"><h2><span>八股文</span>安全合规与权限隔离</h2><details class="question" data-star="0" data-num="97" id="q0-97">
+<summary><span class="number">97<span></span></span><span>大模型生成的 SQL 怎么保证安全？白名单、语法树校验、行级权限分别挡住什么风险，缺一层会怎样？</span><i></i></summary>
+<div class="answer"><div class="cue">对象白名单 · 语法校验 · 行级权限</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>模型生成的 SQL 要先限定可访问的表和字段，再检查语法树和操作类型，最后由服务端强制加上数据范围。即使语句合法，也要保证用户只能读到自己有权查看的行。</p></div><div class="pro"><h3>专业详解</h3><p>只读账户和允许名单约束可访问对象。AST 校验只允许指定语句和表达式，并约束 JOIN、聚合、函数与返回量。行级隔离由服务端可信作用域或受控视图执行，模型填参不可授予访问权。还要超时、审计和参数绑定；单靠解析无法挡住合法但越权的查询。</p></div>
+</div></details><details class="question" data-star="0" data-num="98" id="q0-98">
+<summary><span class="number">98<span></span></span><span>RAG 里怎么做多级权限隔离（组织、部门、租户）？元数据打标和检索后二次过滤怎么配合？</span><i></i></summary>
+<div class="answer"><div class="cue">继承权限 · 检索前过滤 · 回源复核</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>文档切块时继承租户和部门权限。检索时，关键词和向量两路都按当前身份过滤。取原文、拼父段和下载附件前再查一次最新权限，防止旧索引造成越权。</p></div><div class="pro"><h3>专业详解</h3><p>入库时块继承文档的租户、部门、用户组与版本。认证后由服务端把授权过滤同时下推向量和关键词索引，回源前再查权威 ACL，父块与引用下载同样复核。权限变化撤销缓存及索引映射。</p></div>
+</div></details><details class="question" data-star="0" data-num="99" id="q0-99">
+<summary><span class="number">99<span></span></span><span>Prompt 注入和越狱怎么防？为什么要在输入、检索、工具调用多个节点都做检测？</span><i></i></summary>
+<div class="answer"><div class="cue">区分指令与资料 · 独立验权</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会把用户请求、外部文档和工具结果分开处理。入口识别异常要求，检索到的文字作为参考资料，执行动作前再由程序验参数、权限和审批，避免文档里的指令触发越权操作。</p></div><div class="pro"><h3>专业详解</h3><p>系统指令、用户请求和外部资料分层，检索内容标作数据，工具权限由代码执行。输入层识别异常请求，证据层处理非可信指令，动作层独立验参、授权和审批。检测误报漏报都需评估，关键边界不可只依赖分类器。</p></div>
+</div></details><details class="question" data-star="0" data-num="100" id="q0-100">
+<summary><span class="number">100<span></span></span><span>Agent 越权执行动作（批量导出、改数据、发消息）怎么防？&quot;一次任务内有效、任务结束即失效&quot;的临时授权怎么设计？</span><i></i></summary>
+<div class="answer"><div class="cue">任务绑定 · 限定范围 · 到期撤销</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>临时授权绑定用户和任务，明确允许的操作、对象、数量和有效期。每次执行前检查任务是否仍有效，结束或取消就撤销。批量导出或外发前，还要让人确认具体范围。</p></div><div class="pro"><h3>专业详解</h3><p>用当前授权生成任务绑定的短期凭据，限制租户、主体、工具、目标对象、操作量和有效期，高风险写操作按计划确认。服务端每次验受众、scope、任务状态与重放，任务完成或取消即撤销，审计记录操作人与结果。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-0"><h2><span>项目问题</span>项目整体与业务价值</h2><details class="question" data-star="1" data-num="1" id="q1-1">
+<summary><span class="number">01<span>★</span></span><span>挑一个你深度参与、技术难度最高的项目，从业务价值、技术架构、难点攻克三个维度完整讲一遍。</span><i></i></summary>
+<div class="answer"><div class="cue">业务痛点 → 个人职责 → 难点验证</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我参与的是企业制度问答助手，目标是让员工快速查到适用的规定和出处。我负责检索和引用，最难的是避免新旧制度混用。我们把版本过滤放到检索阶段，再用跨版本问题验证引用和金额是否一致。</p></div><div class="pro"><h3>专业详解</h3><p>系统采用离线建库、在线检索增强生成两条链路。我负责检索与证据追溯，具体包括权限过滤、混合召回和引用回源。业务验收看员工能否独立找到适用制度，以及查证耗时是否下降。</p><p>跨版本问题的根因是目录发布与索引更新存在时间差。我用发布编号关联两路索引，校验通过才切换读流量。用同题新旧条款、不同组织和日期边界做回归，同时记录旧版误命中率。</p></div><aside><b>追问　这个难点具体怎么解决的？</b><p>我把新旧制度分开建索引。新版两路都准备好、检查通过，才统一切过去。回答前再核对一次版本。验证时专门拿新旧标准不一样的问题测，看引用和金额是不是同时对了。</p></aside>
+</div></details><details class="question" data-star="1" data-num="2" id="q1-2">
+<summary><span class="number">02<span>★</span></span><span>用一句话概括你主导的项目：用什么技术、解决了什么问题、谁在用、最终达到什么效果。</span><i></i></summary>
+<div class="answer"><div class="cue">服务对象 · 解决方案 · 可验证结果</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我为公司员工搭建了基于混合检索的制度问答助手，让员工用日常问法就能查到适用条款，并直接定位到原文件和页码。</p></div><div class="pro"><h3>专业详解</h3><p>我负责面向企业员工的制度问答服务，通过 BM25 与向量融合检索、生效版本过滤和段落级溯源，让员工能从自然语言问题直接定位到有权访问的有效条款。</p></div><aside><b>追问　要用数字证明效果呢？</b><p>我会拿同一类问题做前后对比，比如以前从提问到确认要【实际用时】，试用后是【实际用时】。如果只做了试点，我就说清试了哪些场景、验收了哪些能力。</p></aside>
+</div></details><details class="question" data-star="1" data-num="3" id="q1-3">
+<summary><span class="number">03<span>★</span></span><span>这个项目的业务目标和核心痛点是什么？如果不用 AI、沿用原来的做法，代价具体体现在哪？</span><i></i></summary>
+<div class="answer"><div class="cue">查询耗时 · 版本误用 · 重复咨询</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>以前员工要先找文件，再确认部门和生效时间，最后还要找财务核对。我们把目标定为缩短查证时间、减少重复咨询，同时降低引用过期制度的风险。</p></div><div class="pro"><h3>专业详解</h3><p>我把原流程拆成定位文件、确认适用性和业务复核三段，分别记录耗时。对同类问题比较上线前后的查证时长中位数、一次解决率与误用旧制度的比例。</p><p>把普通关键词搜索也纳入对照，才能判断语义匹配和跨条款归纳各贡献了多少收益。</p></div><aside><b>追问　做个普通搜索框够不够？</b><p>大家都知道文件名时，搜索框就挺好用。实际很多人只会问“出差住酒店怎么报”，还得把标准和例外一起看，这才是加语义检索和归纳的价值。</p></aside>
+</div></details><details class="question" data-star="0" data-num="4" id="q1-4">
+<summary><span class="number">04<span></span></span><span>项目的第一版方案是什么样的？上线后暴露了哪些核心问题，后来是怎么改的？</span><i></i></summary>
+<div class="answer"><div class="cue">初版基线 · 错题归因 · 分项改进</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>第一版用定长切片和向量检索，试用后发现文件编号容易混淆，表格也会丢表头。后来增加关键词检索，改成按条款和表格结构切片，再用原来的错题逐项复测。</p></div><div class="pro"><h3>专业详解</h3><p>示例迭代可从“定长切片＋单路向量＋直接生成”讲起，先记录编号漏召回、表头丢失和版本串档。分别引入混合召回、结构切片和版本硬过滤。逐项消融避免把整体提升都归给一个改动。</p><p>对照实验每次只替换一个环节。编号题看精确命中，表格题检查表头与单位，时效题单独统计过期引用率。</p></div>
+</div></details><details class="question" data-star="1" data-num="5" id="q1-5">
+<summary><span class="number">05<span>★</span></span><span>完整梳理一条用户请求从发起到返回的全链路数据流，每一层模块分别做什么、输入输出是什么。</span><i></i></summary>
+<div class="answer"><div class="cue">鉴权 → 检索 → 生成 → 核验</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>用户发来问题后，系统先确定身份和资料范围，再补全问题里的关键信息。两路检索并行查找，合并重排后交给模型生成。返回前核对证据编号和文档版本，用户可以点回原文。</p></div><div class="pro"><h3>专业详解</h3><p>网关验证身份，生成 request_id 和可见范围。编排层补全查询，固定知识库发布号。两路检索并行取候选，按证据 ID 合并后重排，组装成带来源的上下文。</p><p>生成端返回结论与引用 ID。服务端校验引用是否属于本次候选、用户是否仍有权限，再映射页码和原文。各节点用同一请求编号关联耗时、版本和异常记录。</p></div><aside><b>追问　出了错，怎么知道是哪一步？</b><p>入口给这次请求一个编号。用它能查到当时用了哪个制度版本、找到了哪些段落、最后选了哪几段、每一步花了多久，按顺序就能找出问题。</p></aside>
+</div></details><details class="question" data-star="0" data-num="6" id="q1-6">
+<summary><span class="number">06<span></span></span><span>项目现在的用户量、日活、调用量是什么量级？是内部自用、对外交付还是 SaaS 服务？</span><i></i></summary>
+<div class="answer"><div class="cue">使用范围 · 活跃用户 · 业务请求</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>项目的使用规模我分两个口径说。在【统计周期】内，日均有【人数】名用户实际提问，约产生【请求量】次业务请求。用户按账号去重，系统重试和压测流量单独统计。</p></div><div class="pro"><h3>专业详解</h3><p>按内部自用/交付/SaaS 先定义服务对象，再报【统计窗】的独立活跃账号、日请求量与高峰 QPS。排除健康检查和压测，重试按 request_id 去重。没有正式线上数据时，说明可核实的试点人数和压测条件。</p><p>例如同一员工连续问 10 次，计 1 个活跃用户、10 个逻辑请求。检索补查和上游重试进入服务调用量，不重复计入用户请求。</p></div>
+</div></details><details class="question" data-star="1" data-num="7" id="q1-7">
+<summary><span class="number">07<span>★</span></span><span>你简历上写的那些数字（准确率、耗时、通过率）具体是怎么算出来的？分子分母和统计口径是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">分母 · 通过标准 · 时间窗口</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我把准确率定义为满足全部评分条件的题数除以总题数。比如制度题，结论、引用和适用范围都要对。耗时则分首字和完整回答两种，比较前后版本时保持测试集和统计范围一致。</p></div><div class="pro"><h3>专业详解</h3><p>答案通过率按题统计。可答题同时满足事实、范围和引用要求才算通过，无答案题按预先标注的拒答条件评分。超时请求保留在端到端成功率的分母中。</p><p>举例，冻结集 200 题中有 164 题通过，结果为 82%。如果旧版为 78%，绝对提升是 4 个百分点。延迟另报统计窗口、样本数、并发、首词和完整回答的分位数。</p></div><aside><b>追问　那耗时从什么时候算？</b><p>首字耗时从用户发出问题算到看到第一个有效字，完整耗时算到答案发完。我还会说清统计了哪几天、多少请求，超时有多少。</p></aside>
+</div></details><details class="question" data-star="1" data-num="8" id="q1-8">
+<summary><span class="number">08<span>★</span></span><span>项目里你具体负责哪些模块？哪些是你独立从 0 到 1 写的，哪些是接手迭代的？</span><i></i></summary>
+<div class="answer"><div class="cue">独立开发 · 接手改进 · 跨团队合作</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我主要负责检索链路，独立实现了双路召回和离线评测，也在已有解析模块里补了表头、页码信息。用户权限由业务后端提供，我负责把权限条件落实到每一路检索和引用校验。</p></div><div class="pro"><h3>专业详解</h3><p>我的交付边界是从标准化查询到证据包。独立开发的部分包括召回接口、融合策略和离线评测，接手迭代的部分包括表格结构和原文定位。</p><p>权限由业务服务给出可信作用域，检索服务负责条件下推与回源复核。以编号漏召回为例，我负责建错题集、设计单路对照并根据效果和延迟提出上线方案。</p></div><aside><b>追问　哪项决策是你自己做的？</b><p>我发现编号题经常搜到相近文件，就把这些错题单独拿出来，对比纯向量和加关键词后的结果。要不要保留第二路，我主要看找对了多少题、又多等了多久。</p></aside>
+</div></details><details class="question" data-star="0" data-num="9" id="q1-9">
+<summary><span class="number">09<span></span></span><span>你在项目里只是开发，还是也承担架构设计和需求对接？团队几个人、怎么分工？</span><i></i></summary>
+<div class="answer"><div class="cue">团队角色 · 决策范围 · 交付物</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>团队有【人数】人，我负责【职责】。除了开发，我还参与了【实际评审】。比如权限设计由业务方确认可见范围，我负责把规则转成接口条件和测试用例，最终由【角色】确认上线。</p></div><div class="pro"><h3>专业详解</h3><p>用真实团队规模说明产品或业务负责验收，后端负责链路和部署，算法负责模型与评估，前端负责反馈和引用页。哪些职责由同一人承担按实际说。我参加的设计评审和业务对接是【场合】，最终拍板由【角色】负责。</p><p>我会拿一次接口评审说明职责。文档服务给出权限标识和有效日期，我负责把它们落实为检索条件，再与前端验证无权限时是否仍能通过引用访问原件。</p></div>
+</div></details><details class="question" data-star="0" data-num="10" id="q1-10">
+<summary><span class="number">10<span></span></span><span>项目周期多长？POC、开发、上线、验收各阶段分别花了多久，时间主要耗在哪？</span><i></i></summary>
+<div class="answer"><div class="cue">可行性验证 · 工程开发 · 业务验收</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>项目总共【周期】，前期用【时长】验证核心场景，开发和试点用了【时长】，剩下时间做验收。最影响进度的是【实际依赖】，例如历史制度缺少生效日期，需要业务逐份确认。</p></div><div class="pro"><h3>专业详解</h3><p>按 POC、工程化、试点、验收列【真实日期】与退出标准。POC 看关键问题能否找到证据，工程化做版本隔离和可观测性，试点回收真实咨询，验收看签字口径。耗时说清最大项，例如文档版本清理涉及业务确认。</p><p>里程碑按可验证结果划分。概念验证结束时要有核心场景样本，试点结束时要有真实错题和改进记录，验收阶段需要双方确认的指标与遗留项。</p></div>
+</div></details><details class="question" data-star="0" data-num="11" id="q1-11">
+<summary><span class="number">11<span></span></span><span>如果让你重做这个项目，你会在哪些地方做出不同选择？为什么当时没这么选？</span><i></i></summary>
+<div class="answer"><div class="cue">早期取舍 · 后期代价 · 重做方案</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>如果重做，我会提前建立固定评测集和文档版本机制。早期文件少，手工抽查成本低。后来更新变频繁，每次改动都要重复验证，早点把这些检查自动化会节省很多时间。</p></div><div class="pro"><h3>专业详解</h3><p>示例可讲把评测和文档 version_id 提前做成发布门禁。当时先做小范围 POC，资料少且更新频率低，所以短期复用现有索引。规模扩大后会以更新冲突和回归成本的记录说明为何提前建设。</p><p>我会把文档发布号、检索配置和评测结果绑定。每次发布先比较历史错题的变化，尤其检查新版本无意中改变旧问题答案的情况。</p></div>
+</div></details><details class="question" data-star="0" data-num="12" id="q1-12">
+<summary><span class="number">12<span></span></span><span>项目里你觉得最有亮点、最有心得的一个设计是什么？为什么它比常规做法好？</span><i></i></summary>
+<div class="answer"><div class="cue">小块命中 · 整条补全 · 页码溯源</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我最满意的是把搜索粒度和回答粒度分开。检索时用短段匹配关键句，回答时补回整条规定和例外条件，引用仍定位到原页。这样能兼顾找得准、答得全和查得到。</p></div><div class="pro"><h3>专业详解</h3><p>可讲“子块命中、父段回源、引用仍锚到原坐标”。它兼顾短块相关性与条款例外条件，并便于排查解析问题。拿定长切片的同源对照说明变化，同时报告上下文 token 成本。</p><p>对照时保持总输入预算一致，比较只给子块、回填父段两组的回答完整率和单位答案成本。重点检查否定条件与例外条款是否落在相邻块。</p></div>
+</div></details><details class="question" data-star="0" data-num="13" id="q1-13">
+<summary><span class="number">13<span></span></span><span>项目里最后悔、或者技术债最重的地方在哪？如果现在补，你会怎么补？</span><i></i></summary>
+<div class="answer"><div class="cue">缺少快照 · 难以复现 · 发布编号</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>早期只记录了当前版本，历史错答很难复现。现在我会给每次知识库发布分配编号，把它和请求、候选段落、最终引用关联起来，方便按当时的状态排查。</p></div><div class="pro"><h3>专业详解</h3><p>可讲初期索引与文档目录缺少一致的发布标记，更新窗口难复盘。先加目录发布号、检索可见过滤和对账，再补延迟清理。说明为何当时取舍合理、目前有哪些临时手段和触发重构的信号。</p><p>补历史记录时要保留数据来源和变更时间。无法还原当时快照的旧请求应标记为证据不足，避免用今天的资料直接推断当时的根因。</p></div>
+</div></details><details class="question" data-star="0" data-num="14" id="q1-14">
+<summary><span class="number">14<span></span></span><span>这个项目给客户/业务方带来的实际收益是什么？有没有算过 ROI 或节省的人力时间？</span><i></i></summary>
+<div class="answer"><div class="cue">节省时间 · 真实解决量 · 净收益</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我用真正独立解决的咨询量乘每次节省的人工时间，估算节约的工时，再扣掉模型、资料维护和复核成本。用户问完仍要找财务的情况，会单独计算，避免高估收益。</p></div><div class="pro"><h3>专业详解</h3><p>按实际成功自助次数 × 每次人工节省时间 × 工时单价估算，扣除模型、资料治理、人工复核和运维。自助避免的工单需去重，未观察到长期净收益时只汇报试点用时与假设。</p><p>例如每月有 600 次原本需要人工的咨询被独立解决，每次省 5 分钟，相当于节约 50 工时。ROI 可按同周期的（折算收益－总成本）÷总成本计算。工时节约和现金支出下降要分别核实。</p></div>
+</div></details><details class="question" data-star="0" data-num="15" id="q1-15">
+<summary><span class="number">15<span></span></span><span>项目上线后怎么运维？出了问题谁负责，你现在还能拿到线上数据吗？</span><i></i></summary>
+<div class="answer"><div class="cue">监控 · 责任人 · 数据权限</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>上线后重点监控错误率、慢请求和知识库更新延迟。服务问题由值班人员先处理，制度内容由业务负责人确认。交付后我能接触的数据以客户实际授权为准。</p></div><div class="pro"><h3>专业详解</h3><p>用监控看错误、P95、评测回归和索引更新滞后，值班按业务、链路、模型定位，发布保留回滚指针。告警、演练和数据访问按合同说明。离场后只能获取约定汇总时，直接说权限边界。</p><p>告警触发后按请求标识定位责任模块。模型超时和索引滞后分别采用服务降级、版本回退，恢复后用标准问题验证核心路径。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-1"><h2><span>项目问题</span>架构与技术选型</h2><details class="question" data-star="1" data-num="16" id="q1-16">
+<summary><span class="number">16<span>★</span></span><span>画一下你这个系统的整体架构图，说明分层职责、模块边界和数据流向。</span><i></i></summary>
+<div class="answer"><div class="cue">离线建库 · 在线问答 · 版本连接</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>架构上分两条链路。离线负责原件存储、文档解析、索引构建和发布。在线负责身份校验、检索重排、生成和引用核验。两条链路通过发布版本关联，保证一次提问用的是同一批资料。</p></div><div class="pro"><h3>专业详解</h3><p>数据链路由对象存储、异步解析、切片、双索引构建和发布目录构成。服务链路由鉴权网关、状态编排、检索重排、模型服务和引用核验构成。</p><p>业务库保存文件版本与任务记录，缓存承载可重建的热点状态。两条链路通过文档 ID、版本和发布号关联。新索引构建异常时保持上一个仍有效的发布版本，权限检查始终按当前身份执行。</p></div><aside><b>追问　数据库和缓存画在哪儿？</b><p>MySQL 放文件版本和任务记录，Redis 放近期会话和热点数据，对象存储放原件。模型只看到这次允许使用的几段资料。画完我会拿一道报销题把箭头走一遍。</p></aside>
+</div></details><details class="question" data-star="0" data-num="17" id="q1-17">
+<summary><span class="number">17<span></span></span><span>系统里 MySQL、Redis、向量库、对象存储（MinIO）分别存什么？为什么这么分，能不能合并？</span><i></i></summary>
+<div class="answer"><div class="cue">事实数据 · 临时状态 · 检索索引</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>MySQL 保存任务、权限和文档版本，Redis 保存会话热点和限流状态，MinIO 保存原件，向量库负责语义检索。小规模时可以合并部分存储，先验证性能、权限过滤和恢复能力。</p></div><div class="pro"><h3>专业详解</h3><p>MySQL 存用户或文档目录、版本与任务记录，Redis 存 TTL 会话、限流和热点缓存，向量库存检索索引，MinIO 存原件及解析产物。小规模可合并部分索引与元数据到具备向量能力的数据库，先验证 ACL、过滤、恢复和容量。</p><p>判断能否合并时，我会压测强权限过滤下的搜索延迟、批量入库对在线查询的影响，以及原始文件丢失后能否由备份重建索引。</p></div>
+</div></details><details class="question" data-star="1" data-num="18" id="q1-18">
+<summary><span class="number">18<span>★</span></span><span>这个项目为什么选 LangGraph，而不是 LangChain 原生 AgentExecutor、AutoGen 或纯手写状态机？</span><i></i></summary>
+<div class="answer"><div class="cue">条件分支 · 人工中断 · 恢复成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我们选 LangGraph，主要因为流程要支持补检、暂停审批和失败恢复。它能明确记录当前状态和下一步，减少自己维护复杂分支的成本。只有一次检索、一次生成的流程，我会直接用普通函数。</p></div><div class="pro"><h3>专业详解</h3><p>选型依据是可恢复的长流程。LangGraph 用状态、条件边、检查点和中断表示补检与审批。LangChain 的高层 Agent 接口适合标准工具循环，AutoGen 类方案更偏多角色协作，简单分支也可直接实现状态机。</p><p>验证原型时，我会模拟审批中断、进程重启和外部写入成功但本地超时三种情况，比较状态恢复、幂等处理和调试成本。</p></div><aside><b>追问　直接写几个 if 不行吗？</b><p>当然行。真正让我考虑换方案的是，人工审批可能隔天才回来，中间服务还可能重启。我需要知道上次停在哪一步、哪些动作已经做过，后续还得能单独测试每条分支。</p></aside>
+</div></details><details class="question" data-star="0" data-num="19" id="q1-19">
+<summary><span class="number">19<span></span></span><span>当时有没有做过选型对比？对比了哪几家，最终依据什么拍板？如果换成别家会怎样？</span><i></i></summary>
+<div class="answer"><div class="cue">硬性要求 · 同条件对照 · 总成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先按部署和权限要求筛候选，再让【方案 A】和【方案 B】用相同资料、请求和并发做测试。最终根据证据命中率、延迟和维护成本选型，能解释清楚为什么适合当时的团队。</p></div><div class="pro"><h3>专业详解</h3><p>给对比维度和一项真实差异，如同 ACL 过滤条件下的召回质量、P95、备份恢复、维护人力。固定语料与负载，加权评分前先定硬门槛。若没有正式选型实验，可以解释约束和原型证据，不引用不存在的对比结果。</p><p>替换供应商要验证分词、工具调用和结构化响应兼容性。更换嵌入模型时，新旧向量空间通常不兼容，需要重建索引并准备切换方案。</p></div>
+</div></details><details class="question" data-star="0" data-num="20" id="q1-20">
+<summary><span class="number">20<span></span></span><span>为什么用 YAML 配置工作流，而不是直接写代码？YAML 是怎么被解析成可执行图的，运行时生成还是预构建？</span><i></i></summary>
+<div class="answer"><div class="cue">配置校验 · 函数注册 · 版本发布</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我们把常改的流程顺序和阈值放进 YAML，具体业务逻辑放在代码里。发布时检查节点和条件，从预先登记的函数生成执行图。运行中的任务绑定原版本，避免改配置后执行路径突然变化。</p></div><div class="pro"><h3>专业详解</h3><p>YAML 适用于频繁调整节点连线和阈值。以 schema 校验节点、参数、边引用和终止规则，编译时从白名单注册表绑定函数，再做干跑验证后发布版本。在线使用已编译图，已有任务固定版本。复杂计算逻辑留在代码。</p><p>图发布前检查节点白名单、不可达分支、退出条件和输入输出类型。审批中的老任务沿用原图版本，避免恢复时状态字段不兼容。</p></div>
+</div></details><details class="question" data-star="0" data-num="21" id="q1-21">
+<summary><span class="number">21<span></span></span><span>为什么在 Workflow 里直接调函数，而没有把所有能力都封成 MCP 或 Skill？</span><i></i></summary>
+<div class="answer"><div class="cue">本地调用 · 跨系统接入 · 流程复用</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>同一服务内直接调函数，接口清晰，排查方便。需要跨系统共享的工具可以接成 MCP 服务。要复用一整套操作步骤、模板和验收方法，我会整理成 Skill。</p></div><div class="pro"><h3>专业详解</h3><p>同服务内部函数复用类型和事务，调试成本低。跨团队、语言或宿主复用的稳定能力再定义 MCP 契约；复杂 SOP、模板与工具使用规则可封成 Skill。边界按调用者和变更节奏判断。</p><p>例如同一进程里的参数校验直接调函数，供多个客户端使用的企业搜索可封为 MCP 工具，涉及取数、核对和排版的周报流程适合做成 Skill。</p></div>
+</div></details><details class="question" data-star="0" data-num="22" id="q1-22">
+<summary><span class="number">22<span></span></span><span>系统是单体还是微服务？Agent 服务、模型服务、业务服务怎么拆、怎么部署、怎么互相调用？</span><i></i></summary>
+<div class="answer"><div class="cue">模块划分 · 资源隔离 · 独立扩容</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>应用层先按模块组织，把文件解析和模型推理单独部署。解析任务走队列，模型走服务接口。这样批量上传时，在线问答不容易被拖慢，显卡和后台任务也能分别扩容。</p></div><div class="pro"><h3>专业详解</h3><p>小团队可先模块化单体，把解析 worker 与模型推理隔离，以队列和 API 解耦。长期看资源差异、故障隔离、迭代速度决定拆分。业务事实与鉴权仍归业务服务，Agent 通过受限接口调用。</p><p>拆分后每个接口都需要明确超时、重试和幂等约定。异步 worker 只传文件引用与任务编号，避免把大文件在服务间反复复制。</p></div>
+</div></details><details class="question" data-star="0" data-num="23" id="q1-23">
+<summary><span class="number">23<span></span></span><span>大模型是本地私有化部署还是调云端 API？为什么这么选，一年成本差多少？</span><i></i></summary>
+<div class="answer"><div class="cue">数据边界 · 峰值需求 · 年度成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先确认资料能不能出内网。允许使用云端时，按实际输入输出量和重试估算年费。私有化则把设备、冗余、运维和闲置成本都算进去，用相同的业务量比较。</p></div><div class="pro"><h3>专业详解</h3><p>先核准数据出域、延迟与运维要求。云端年成本按实测 token、重试、缓存、流量算，私有化算 GPU 折旧或租金、电力、冗余、运维与峰值闲置。分基准和峰值场景说明 TCO，缺实测时提供计算口径。</p><p>用低负载、常态负载和峰值三种情景计算年成本。私有化按满足延迟目标的并发容量配机器，云端按实际输入输出和缓存命中计费。</p></div>
+</div></details><details class="question" data-star="0" data-num="24" id="q1-24">
+<summary><span class="number">24<span></span></span><span>项目里用了哪几个模型？识别、抽取、生成、裁判分别配了什么模型，为什么不能用一个模型全包？</span><i></i></summary>
+<div class="answer"><div class="cue">按任务分工 · 质量门槛 · 成本</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>扫描件用 OCR，召回用向量模型，精排用重排模型，回答交给生成模型。不同步骤对速度和精度的要求不同。裁判模型还要用人工标注题校准，确认它能按业务标准评分。</p></div><div class="pro"><h3>专业详解</h3><p>解析可能用 OCR/版面模型，向量、重排模型分别优化召回和排序，生成模型负责答案，裁判按已标注集校准。任务稳定、同模型过线时可以合并，以单位成功成本而非模型数量决定。</p><p>各环节分别验证。识别模型看字段准确度，向量模型看证据覆盖，重排看排序增益，生成模型看引用支撑，裁判看与人工标注的一致性。</p></div>
+</div></details><details class="question" data-star="0" data-num="25" id="q1-25">
+<summary><span class="number">25<span></span></span><span>系统并发量大概什么水平？高峰 QPS、单次请求平均耗时、背后模型的 TPM 分别是多少？</span><i></i></summary>
+<div class="answer"><div class="cue">QPS · 在途并发 · TPM</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>QPS 表示每秒进入多少请求，并发表示同时处理多少请求，TPM 反映模型每分钟处理的词元量。稳定状态下，平均并发约等于平均请求速率乘平均耗时，高峰容量再靠压测验证。</p></div><div class="pro"><h3>专业详解</h3><p>同一窗口报告入口峰值 QPS、并发和 P50/P95，模型 TPM 分输入输出和重试。平均并发近似到达率×平均在途时间，峰值要实测。容量压测保留真实输入/输出长度、冷热比例及限流返回占比。</p><p>示例按每秒 5 个请求、平均耗时 4 秒估算，平均约 20 个在途请求。若每请求所有模型调用合计 1000 个词元，每分钟需求约 30 万词元。</p></div>
+</div></details><details class="question" data-star="0" data-num="26" id="q1-26">
+<summary><span class="number">26<span></span></span><span>项目怎么部署的？Docker、K8s、CI/CD 分别做到什么程度，谁在维护？</span><i></i></summary>
+<div class="answer"><div class="cue">镜像 · 自动测试 · 发布回滚</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我用 Docker 固定代码和依赖，提交后先跑接口测试和评测集。发布时把镜像、提示词和配置版本绑在一起。需要多副本调度时再引入 K8s，异常时能整套回滚。</p></div><div class="pro"><h3>专业详解</h3><p>用镜像固定代码和依赖，分 API、worker、存储迁移与配置。CI 跑接口与离线评测，将镜像与提示版本成套发布。按真实环境说 Docker Compose 或 K8s，明确上线、回滚、密钥和证书归谁维护。</p><p>发布前运行数据库迁移检查、接口测试和离线回归。部署后先用少量真实流量观察错误率和延迟，再决定继续放量或恢复上一个版本。</p></div>
+</div></details><details class="question" data-star="0" data-num="27" id="q1-27">
+<summary><span class="number">27<span></span></span><span>会话、任务、消息、状态这几张核心表怎么设计的？为什么这么设计，后来改过吗？</span><i></i></summary>
+<div class="answer"><div class="cue">会话与消息 · 任务与快照 · 版本控制</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>会话表管参与人，消息表按顺序记录对话，任务表存办理状态和结果，快照表留恢复进度。这样同一会话能并行处理多个任务，更新时再用版本号避免旧结果覆盖新状态。</p></div><div class="pro"><h3>专业详解</h3><p>会话管理成员和作用域，消息用会话 ID 加序列号，任务存状态、工作流版本、幂等键和对外结果，checkpoint 单独按线程与序列追加。高频运行态尽量小，把大模型输出或原件存引用。更新用版本号或条件写。</p><p>消息使用会话编号与序列号唯一约束。状态更新携带期望版本号，如果任务已取消或版本已经变化，旧执行器不得再覆盖最终结果。</p></div>
+</div></details><details class="question" data-star="0" data-num="28" id="q1-28">
+<summary><span class="number">28<span></span></span><span>这套架构里最脆弱的一环是什么？你给它加了什么护栏？</span><i></i></summary>
+<div class="answer"><div class="cue">脆弱依赖 · 发现机制 · 降级</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>最容易出问题的是文档目录已经更新，两路索引却还没同步。我会在发布前核对两路数据，线上再检查版本。发现不一致时暂停这份制度的自动回答，避免用户拿到旧结论。</p></div><div class="pro"><h3>专业详解</h3><p>选一项真实依赖讲“暴露面、告警、降级”。例如文档目录与索引不一致时，发布增加双索引校验，在线按发布号过滤，回源仍复核。出现空窗可回退上一套仍受权且有效的快照，或提示证据暂不可用。</p><p>我会监控活跃版本与两路索引版本是否一致，并记录过期证据在回源校验时的拦截次数，用来发现更新过程中的短暂异常。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-2"><h2><span>项目问题</span>项目中的 RAG / 知识库落地</h2><details class="question" data-star="1" data-num="29" id="q1-29">
+<summary><span class="number">29<span>★</span></span><span>你这个项目 RAG 的完整链路是什么？离线建库和在线问答分别怎么做的？</span><i></i></summary>
+<div class="answer"><div class="cue">解析入库 · 双路召回 · 引用校验</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我们把制度按条款切分，每段带页码、权限和生效日期。提问时先确定可见范围，再用关键词和向量并行检索，融合重排后生成答案。最后把引用编号映射回原文，方便用户复核。</p></div><div class="pro"><h3>专业详解</h3><p>离线将原件解析为结构块，继承组织权限、生效区间、页码和原件坐标，生成稀疏与稠密索引。核对两路覆盖率后统一发布。</p><p>在线对问题做指代消歧，限定访问范围及适用日期，并行召回、排名融合、交叉编码重排。上下文按预算合并相邻段落，引用保留原始坐标。证据不充分时先澄清或补检。</p></div><aside><b>追问　能拿一条资料从头讲到尾吗？</b><p>比如第 8 页有张住宿标准表。入库时把表头、城市、金额和页码绑在一起。用户问北京，就找到北京这一行，连同适用条件交给模型。用户点引用能回到第 8 页。</p></aside>
+</div></details><details class="question" data-star="0" data-num="30" id="q1-30">
+<summary><span class="number">30<span></span></span><span>知识库数据从哪来？格式有多杂？入库前做了哪些清洗和标准化？</span><i></i></summary>
+<div class="answer"><div class="cue">来源登记 · 质量检查 · 业务确认</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>制度文件来自【实际来源】。入库前先去重，检查乱码、空页、表头和扫描质量，再统一文件编号、版本和日期。关键字段不完整的资料进入待确认队列，避免直接参与回答。</p></div><div class="pro"><h3>专业详解</h3><p>来源按制度门户、共享盘、业务系统列出，标注各自责任人和同步方式。入库前检测格式、重复、乱码、空页、表头与生效日期，关键字段不足进入待核对队列。原件、解析版本与发布记录均能回溯。</p><p>用文件哈希识别内容重复，用稳定文档编号串起历史版本。完全相同的正文如果权限不同，仍应保留各自独立的可见范围。</p></div>
+</div></details><details class="question" data-star="1" data-num="31" id="q1-31">
+<summary><span class="number">31<span>★</span></span><span>你的切片策略是怎么定的？为什么这么切，试过哪些别的方案，效果差多少？</span><i></i></summary>
+<div class="answer"><div class="cue">按条款切分 · 表格保留 · 对照评测</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我们以完整条款为基本单位，过长的条款再拆成子块，表格按行组保留表头。和定长切片比较时，我固定检索模型和输入预算，重点看跨段例外条件有没有漏掉。</p></div><div class="pro"><h3>专业详解</h3><p>我把固定长度、递归切分和结构切分作为三组对照，统一使用同一批问题、相同嵌入模型与上下文预算。标准证据标到原文位置，避免换切法后块编号变化影响评分。</p><p>普通问题看前 K 条是否命中，跨段问题看必需证据是否齐全。再比较重复片段占比、输入词元和回答通过率，决定父段回填的范围。</p></div><aside><b>追问　为什么不用固定长度？效果差多少？</b><p>我会把固定长度当对照，其他检索条件都固定，专门测容易跨段的题。比较正确条款进前五的比例、漏掉例外的次数和输入长度。实际提升要用【同一批题的前后结果】来报。</p></aside>
+</div></details><details class="question" data-star="0" data-num="32" id="q1-32">
+<summary><span class="number">32<span></span></span><span>表格和图片怎么入库？召回之后怎么保证表格结构和图片上下文不丢？</span><i></i></summary>
+<div class="answer"><div class="cue">文字索引 · 结构还原 · 原件定位</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>表格和图片都保留可检索文本以及原始位置。命中表格后把行、列、单位一起带回来，图片则关联识别文字、说明和页码。这样模型有完整上下文，用户也能看到原图。</p></div><div class="pro"><h3>专业详解</h3><p>表格保留结构、表头、单位和源范围，建文字代理索引，命中后按行组取值。图片保留对象、页坐标、OCR/描述及正文关联，展示用受权链接。引用不能丢掉单位、多级表头和版本。</p><p>例如相同数字出现在两个月份列下，引用需要包含表名、行名、月份和单位。图片识别结果保留页码与原图坐标，便于回查识别错误。</p></div>
+</div></details><details class="question" data-star="1" data-num="33" id="q1-33">
+<summary><span class="number">33<span>★</span></span><span>检索用了几路召回？权重具体是多少？这个数字是拍脑袋定的还是调出来的，怎么调的？</span><i></i></summary>
+<div class="answer"><div class="cue">两路检索 · 等权起点 · 分组调参</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我用 BM25 和向量两路召回，先按等权 RRF 融合。再用编号题和语义改写题分别比较不同权重，确认正确证据进入前几条的比例，同时看延迟。实际权重以独立评测结果为准。</p></div><div class="pro"><h3>专业详解</h3><p>两路默认采用等权 RRF。举例，两路各取 30 条，按文档版本和段落编号去重，融合后保留 30 条精排，最后取 5 条作为回答依据。</p><p>固定候选深度和重排模型，对比关键词单路、向量单路、等权及加权融合。按编号、口语和混合条件分组，在验证集调参，再用独立测试集比较 Hit@5、排序质量和 P95 延迟。</p></div><aside><b>追问　怎么证明权重合适？</b><p>我会让只用关键词、只用向量、两路等权和不同权重都跑同一批题。把编号题和口语题分开看，再换一批没调过参数的题复查。效果差不多时，我会保留更简单的等权方案。</p></aside>
+</div></details><details class="question" data-star="0" data-num="34" id="q1-34">
+<summary><span class="number">34<span></span></span><span>Rerank 用的什么模型？召回多少条进重排、重排后取 Top 几？重排给整体延迟增加了多少？</span><i></i></summary>
+<div class="answer"><div class="cue">候选深度 · 重排收益 · 耗时</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>重排用【模型版本】，从融合后的【候选数】条里选出【保留数】条。为了判断它值不值得用，我会对同一批请求开关重排，比较前几条命中率和端到端延迟的变化。</p></div><div class="pro"><h3>专业详解</h3><p>按真实 reranker 填【模型/版本】和【融合输入 K、最终 K】。固定请求样本并区分排队、tokenize 和模型耗时，比较无重排的基线、不同候选深度下的质量与 P95。延迟不达标时缩 K、批处理或超时回融合。</p><p>入重排深度影响候选覆盖，输出数量影响上下文预算。先扫候选深度，再调返回数量，避免两个参数同时变化而无法解释效果来源。</p></div>
+</div></details><details class="question" data-star="0" data-num="35" id="q1-35">
+<summary><span class="number">35<span></span></span><span>向量库为什么选它？数据量多大？索引类型和距离度量怎么定的？</span><i></i></summary>
+<div class="answer"><div class="cue">过滤性能 · 索引参数 · 距离度量</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我用真实数据规模和部门权限条件测试向量库。比如 HNSW 可以调整搜索范围，在召回率和延迟之间取舍。距离度量按向量模型的训练方式选择，并验证归一化前后的效果。</p></div><div class="pro"><h3>专业详解</h3><p>从数据规模、更新频率、过滤能力和运维来选。HNSW 调 ef 观察召回与延迟，量级大再比较 IVF 等方案。距离按 embedding 的训练建议和归一化选，单位向量的余弦排序与点积一致。测强 ACL 过滤、写入和恢复。</p><p>若用 HNSW，可固定建库配置后调整 efSearch，用同一过滤范围下的精确近邻结果作参照，比较近邻召回和查询延迟。</p></div>
+</div></details><details class="question" data-star="0" data-num="36" id="q1-36">
+<summary><span class="number">36<span></span></span><span>权限隔离在 RAG 里怎么落地的？检索前过滤还是检索后二次过滤，为什么？</span><i></i></summary>
+<div class="answer"><div class="cue">检索前限制 · 回源再验 · 撤权生效</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>两路检索都会先带上租户和部门条件，避免无权资料进入候选。取正文和打开引用时再查最新权限。这样即使索引更新有延迟，刚被撤销的权限也不会继续生效。</p></div><div class="pro"><h3>专业详解</h3><p>登录后的身份映射出真实租户、组织和角色，两个检索分支都下推过滤。回源时用最新 ACL、发布号和原件权限二次验证，组装父块/展示引用均复核。日志可记拦截原因，避免记录被拒内容。</p><p>先全库取前五条再过滤可能删掉全部候选，即使用户有其他可用证据也无法返回。预过滤能把候选预算用在允许访问的文档上。</p></div>
+</div></details><details class="question" data-star="0" data-num="37" id="q1-37">
+<summary><span class="number">37<span></span></span><span>知识库怎么更新？增量入库、版本管理、删除（软删/硬删）分别怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">增量更新 · 统一切换 · 删除对账</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我按文件编号和内容哈希识别变更，只重建变化的部分。新版两路索引检查通过再切换。删除时先在目录里停止访问，后台再清理索引、缓存和原件，最后核对是否清完。</p></div><div class="pro"><h3>专业详解</h3><p>源文件按稳定 ID 和 hash 做增量，变更写新版本双索引，校验后切 active_release。软删从权威目录立即不可见，硬删按保留策略清索引、对象、缓存及备份生命周期。任务支持可重放、去重和对账。</p><p>新版本先写入待发布区，校验记录数和关键查询后再切换。延迟到达的旧任务必须核对版本状态，防止重新写入已删除的文件。</p></div>
+</div></details><details class="question" data-star="0" data-num="38" id="q1-38">
+<summary><span class="number">38<span></span></span><span>模型答错了公司制度这类内容，业务上是靠什么发现、又怎么收口的？</span><i></i></summary>
+<div class="answer"><div class="cue">反馈识别 · 限制影响 · 错题回归</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>制度错答主要靠用户纠错、业务抽查和引用校验发现。涉及重要金额的先暂停自动回答，再查当时的版本、候选和生成结果。修复后把原问题和相似问法一起加入回归集。</p></div><div class="pro"><h3>专业详解</h3><p>上线前回归当期制度、例外条款与无证据样本，上线后用反馈、抽检和引用失败告警发现。错答定位证据版本与范围，暂停有风险的文档或路由。修正回归并把案例按脱敏规则进入评测集。</p><p>记录文档 ID、版本、生效日期和受影响问题类型。修复后既测原问题，也测相邻日期和不同部门，防止只对单句问法有效。</p></div>
+</div></details><details class="question" data-star="0" data-num="39" id="q1-39">
+<summary><span class="number">39<span></span></span><span>你们的回答能做到可溯源吗？引用、原文片段、文件页码这些证据怎么回传给前端？</span><i></i></summary>
+<div class="answer"><div class="cue">证据编号 · 引用校验 · 页面定位</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>每段资料都关联文件编号、版本、页码和原文位置。模型只能引用这次检索到的编号，服务端核实后返回原文片段和跳转位置。用户打开附件时还会再验一次权限。</p></div><div class="pro"><h3>专业详解</h3><p>证据元组保留 doc_id、version、chunk_id、页段与坐标。模型输出证据 ID，服务端验证 ID 属于本次证据、当前可读，再映射短引用和引文定位。切换文档版本时要么引用旧快照并提示版本，要么明确历史引用不可再访问。</p><p>“引用存在”和“引用支持结论”分开检查。前者可用编号校验，后者要核对原文里的条件、数值和单位，必要时由业务抽检。</p></div>
+</div></details><details class="question" data-star="0" data-num="40" id="q1-40">
+<summary><span class="number">40<span></span></span><span>如果上线初期召回率很低，你会按什么顺序优化？优先动哪一环，为什么？</span><i></i></summary>
+<div class="answer"><div class="cue">先查覆盖 · 再查召回 · 最后排序</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先找出错题对应的标准原文，确认它有没有正确入库。再判断是查询改写、关键词分词、向量检索还是过滤条件让它丢了。候选里已经有正确证据时，才优先优化重排。</p></div><div class="pro"><h3>专业详解</h3><p>先从样本找标准证据是否已入库，抽查解析、切块、版本与权限。证据存在后看候选召回，区分分词、改写、embedding、过滤和索引参数。候选已命中才调重排，最终用分层数据复核。</p><p>用正确证据直供生成模型做对照。如果直供也答错，单独优化检索的收益就有限，应检查提示词、输入截断和业务规则。</p></div>
+</div></details><details class="question" data-star="0" data-num="41" id="q1-41">
+<summary><span class="number">41<span></span></span><span>这套 RAG 后来有没有演进成 Agentic RAG？多轮检索和补检是怎么触发的，额度怎么控？</span><i></i></summary>
+<div class="answer"><div class="cue">触发条件 · 补查路径 · 预算</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>普通问题用一次检索。只有证据缺关键条件、来源冲突或需要跨文件验证时才补查。补查要同时受轮次、时间和新增证据约束，查不到就说明还缺什么。</p></div><div class="pro"><h3>专业详解</h3><p>可用证据缺关键实体、条款冲突或查询需分解触发有限补检。若路径稳定，首轮固定检索足够，补检作为条件子图。两轮总上限只是示例，同时限 wall time、重复证据和模型 token。</p><p>每一轮维护待补条件集合。新增证据必须覆盖其中至少一个条件，若结果重复或接近超时就结束，并反馈未能验证的部分。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-3"><h2><span>项目问题</span>项目中的 Agent 编排与工程落地</h2><details class="question" data-star="1" data-num="42" id="q1-42">
+<summary><span class="number">42<span>★</span></span><span>这个项目里到底有几个 Agent？各自的职责边界怎么划的，为什么不合成一个？</span><i></i></summary>
+<div class="answer"><div class="cue">自主决策 · 角色边界 · 拆分依据</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>这套示例中有一个问答 Agent，它决定是否补查、澄清或结束。解析、检索和重排是工具节点。只有目标或权限明显不同，比如从查制度扩展到提交报销，我才考虑拆成独立角色。</p></div><div class="pro"><h3>专业详解</h3><p>我按能否独立选择行动来统计 Agent 数量。示例只有一个问答决策单元，其他节点负责检索、排序和校验。节点数量与 Agent 数量分开计算。</p><p>考虑拆分时，我会对比工具权限、状态生命周期、失败隔离和任务评测标准。多个角色需要额外通信，应通过任务成功率与成本对照判断拆分是否值得。</p></div><aside><b>追问　什么时候才拆成多个 Agent？</b><p>比如查制度和办报销是两件独立的事，前者只读，后者能创建申请，还要走审批。两边目标和权限都明显不同，我才会考虑拆开，并规定交接时要传哪些信息。</p></aside>
+</div></details><details class="question" data-star="1" data-num="43" id="q1-43">
+<summary><span class="number">43<span>★</span></span><span>主 Agent 怎么路由到子 Agent？分发依据是什么，误路由了有什么兜底？</span><i></i></summary>
+<div class="answer"><div class="cue">意图分类 · 权限检查 · 澄清回退</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先根据入口和当前任务区分查制度、查进度和提交申请。遇到模糊表达再用模型分类，置信不足就请用户澄清。即使路由选中了办理流程，也要独立验证权限和用户确认。</p></div><div class="pro"><h3>专业详解</h3><p>路由输入包含当前意图、入口、任务状态、缺失字段和可用权限。优先用确定规则处理明确场景，歧义请求由分类模型返回受限的分支标签。</p><p>对高风险误分设置独立确认。下游发现条件不成立时允许一次回退，仍存在歧义则澄清。上线后按类别统计混淆矩阵和误分导致的业务成本。</p></div><aside><b>追问　如果已经分错了呢？</b><p>对应流程发现信息对不上，可以带着原因退回来重新判断一次。还不清楚就请用户确认。涉及提交的动作，即使分过去了也得单独验权限和确认内容。</p></aside>
+</div></details><details class="question" data-star="0" data-num="44" id="q1-44">
+<summary><span class="number">44<span></span></span><span>Agent 之间传的是完整上下文还是结构化结果？为什么这么设计，踩过什么坑？</span><i></i></summary>
+<div class="answer"><div class="cue">输入契约 · 证据引用 · 上下文隔离</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>节点之间只交接目标、已确认条件、证据编号和未完成项，需要正文时按权限读取。这样既能减少重复输入，也能避免上一轮已经取消的要求干扰后续决策。</p></div><div class="pro"><h3>专业详解</h3><p>共享状态传结构化目标、字段、证据引用和已确认决定；大文档按 ID 拉取，节点只见需要的上下文。复盘如果全量传产生重复工具调用或过期指令，拿实际 trace 和 prompt token 做对照。</p><p>例如结构化交接只包含 task_id、查询日期、适用组织、证据编号和未确认条件。读取方根据自己的授权回取资料，并核验版本。</p></div>
+</div></details><details class="question" data-star="1" data-num="45" id="q1-45">
+<summary><span class="number">45<span>★</span></span><span>工作流状态怎么维护？中断、恢复、断点续跑分别用什么机制实现？</span><i></i></summary>
+<div class="answer"><div class="cue">任务状态 · 检查点 · 防重复执行</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>任务编号关联业务办理状态，线程编号关联图的执行快照。人工审批时保存进度，审批回来后核对身份和版本，再继续执行。创建工单这类外部动作还要用幂等键防重复。</p></div><div class="pro"><h3>专业详解</h3><p>业务任务表维护 task_id、状态、版本和结果，thread_id 用来定位图的持久化检查点。人工审批时保存待确认的具体动作，恢复时核对审批人、参数和任务版本。</p><p>执行可能从节点边界重新开始。外部操作使用稳定的幂等键，并记录提交、确认和未知状态，恢复时先查单再决定是否补偿。</p></div><aside><b>追问　中途崩了会不会重复创建工单？</b><p>有这个可能。所以建工单时会带固定的业务编号。恢复后先查这个编号有没有对应工单，有就把结果补回来，避免同一件事做两次。</p></aside>
+</div></details><details class="question" data-star="0" data-num="46" id="q1-46">
+<summary><span class="number">46<span></span></span><span>Checkpoint 在什么时机落盘？只存 Redis 还是也落 MySQL？Redis 挂了或进程崩了怎么恢复？</span><i></i></summary>
+<div class="answer"><div class="cue">持久化快照 · 缓存重建 · 故障恢复</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我把关键进度写到持久化存储，Redis 主要用于加速读取。进程重启后，根据任务关联的线程编号查最近成功的快照，再核对外部动作结果，从可恢复位置继续。</p></div><div class="pro"><h3>专业详解</h3><p>示例用持久化 checkpointer 存图状态，MySQL 记录业务任务与结果，Redis 存缓存和限流。选定的 checkpointer 以实装为准；若用 Redis 做恢复源，明确持久化、复制和 RPO。重启时授权查询 thread_id 和最近已确认的状态，按版本恢复。</p><p>恢复演练至少覆盖节点开始前、外部调用成功后、快照写入完成后三个崩溃时点，分别检查是否丢任务、重复执行或错误跳步。</p></div>
+</div></details><details class="question" data-star="1" data-num="47" id="q1-47">
+<summary><span class="number">47<span>★</span></span><span>Agent 的死循环和重复取同一份资料，你们怎么处理的？循环上限设多少，依据是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">参数判重 · 证据增量 · 轮次上限</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我们既比较工具和参数，也比较每轮新增的证据编号。换了问法却没有新资料，也算没有进展。轮次上限根据每多查一轮解决了多少问题、增加了多少等待时间来定。</p></div><div class="pro"><h3>专业详解</h3><p>对工具名、标准化参数、访问范围和资料版本生成调用指纹，并按新证据 ID 和待解决条件判断实际进展。读取失败的有限重试与写入结果未知分开处理。</p><p>例如最多查两轮，同时限制总时长和 token。离线比较每增加一轮带来的额外解题量、P95 和成本，确定轮次上限。没有进展时输出已验证部分和未解决条件。</p></div><aside><b>追问　为什么是两轮？</b><p>我会把第一轮答不了的题单独拿出来，看第二轮多解决多少、第三轮又多解决多少。如果第三轮几乎没有新收获，等待时间还明显变长，才有依据把上限定在两轮。</p></aside>
+</div></details><details class="question" data-star="0" data-num="48" id="q1-48">
+<summary><span class="number">48<span></span></span><span>工具调用失败、超时、参数非法时，链路怎么降级？用户看到的是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">错误分类 · 有限重试 · 用户反馈</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>参数有误就返回字段错误，读操作超时可在剩余时间内重试。权限不足直接停止，写入结果不确定先查状态。给用户明确区分已完成、失败和待确认的部分。</p></div><div class="pro"><h3>专业详解</h3><p>参数非法返回字段级错误并允许一次修正，读操作短暂超时按剩余期限退避，权限错直接终止对应动作。写操作结果未知只查询不盲重试。用户看到已完成内容、尚缺的数据和可选下一步。</p><p>把超时、无权限、参数错误和空结果建成不同的状态。只有具备重试条件且总时限允许的请求才会重试，避免永久错误反复消耗预算。</p></div>
+</div></details><details class="question" data-star="0" data-num="49" id="q1-49">
+<summary><span class="number">49<span></span></span><span>一次完整请求会调几次大模型？各步耗时多少？Token 成本怎么压下来的？</span><i></i></summary>
+<div class="answer"><div class="cue">实际路径 · 分步计时 · 压缩输入</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>普通问答只需一次生成，改写和补查会增加调用次数。向量检索和重排单独统计。我会按请求记录各步耗时与词元量，优先减少重复证据和不必要的模型调用。</p></div><div class="pro"><h3>专业详解</h3><p>按路径计数，示例主路一次生成，可选改写一次、补检判断至多一次；向量与重排的推理另记。报告节点 P50/P95、输入输出 token 和重试。通过规则省路由调用、并行工具、缩短证据与命中稳定前缀控成本。</p><p>以一次请求为单位汇总所有模型调用，包括重试和补检，保留输入、输出与缓存命中词元，再按实际单价折算单位成功任务成本。</p></div>
+</div></details><details class="question" data-star="0" data-num="50" id="q1-50">
+<summary><span class="number">50<span></span></span><span>长耗时任务（报告生成、批量解析）怎么做的？异步、队列、轮询还是推送，失败了怎么重试？</span><i></i></summary>
+<div class="answer"><div class="cue">后台任务 · 进度查询 · 失败重试</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>长报告和批量解析采用异步任务。接口先返回任务编号，后台分阶段处理并保存进度。用户可以查进度，暂时失败就有限重试，重复收到同一任务也只提交一次结果。</p></div><div class="pro"><h3>专业详解</h3><p>接口写任务和 outbox，返回 task_id。队列 worker 支持重试、去重和阶段性进度，前端轮询或订阅任务事件。瞬时问题指数退避，永久失败标原因并可审核重放。使用租约或条件写防两个 worker 同时提交。</p><p>任务创建与待投递事件一起写入数据库。工作进程完成业务结果落库后才确认消息，失败任务记录已完成的分段和可恢复位置。</p></div>
+</div></details><details class="question" data-star="0" data-num="51" id="q1-51">
+<summary><span class="number">51<span></span></span><span>规则和模型在这个流程里怎么分工？哪几步必须走确定性代码，边界是怎么划的？</span><i></i></summary>
+<div class="answer"><div class="cue">语言判断 · 业务计算 · 执行校验</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>模型负责理解问题和提取条件，程序负责校验身份、判断有效日期和计算金额。比如出差三晚，模型提取城市和天数，程序按制度计算上限，最后由模型解释结果。</p></div><div class="pro"><h3>专业详解</h3><p>授权、作用域、生效日期、计算、审批、状态转换走代码，语义识别、问法改写和有证据的解释可交模型。模型提议经过 schema 和业务规则验证再执行，这样每次发布能按节点复测。</p></div>
+</div></details><details class="question" data-star="0" data-num="52" id="q1-52">
+<summary><span class="number">52<span></span></span><span>Human-in-the-loop 放在哪几个节点？为什么这几步不能全自动，人工复核会不会让效率收益归零？</span><i></i></summary>
+<div class="answer"><div class="cue">风险分级 · 人工复核 · 时间收益</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>证据冲突、影响较大的写操作和必须明确结论的疑难问题会转人工。审核人直接看到原文、差异和拟执行动作。再看实际转人工比例和复核耗时，判断是否真的节约时间。</p></div><div class="pro"><h3>专业详解</h3><p>高影响写操作、规则冲突和证据不足但必须给结论时设人工节点。给审核人差异、来源、拟执行动作、作用域，让其改、拒、通过。算转人工比例和处理时长，低风险重复事项按已验证规则自动走。</p><p>例如复核比例为 10%，每次复核平均用时 2 分钟，则分摊到每项任务的复核时间为 12 秒。还要加上剩余人工操作，再和原流程比较。</p></div>
+</div></details><details class="question" data-star="0" data-num="53" id="q1-53">
+<summary><span class="number">53<span></span></span><span>用户中途改需求、插入新问题，对话栈和任务状态怎么处理，原来跑到一半的任务怎么办？</span><i></i></summary>
+<div class="answer"><div class="cue">任务区分 · 版本变更 · 旧结果隔离</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先判断用户是在修改原任务，还是提出独立问题。修改就更新任务版本，阻止旧结果覆盖新要求。新问题单独建任务保存进度，已经执行的动作按业务流程撤回或补偿。</p></div><div class="pro"><h3>专业详解</h3><p>把消息和任务分开。需求改变先判断是当前任务修订还是新任务，修订递增任务版本、记录变更并取消旧执行；已提交副作用通过业务补偿。并行任务靠 task_id 隔离，旧 worker 用版本检查防覆盖。</p></div>
+</div></details><details class="question" data-star="0" data-num="54" id="q1-54">
+<summary><span class="number">54<span></span></span><span>Agent 运行产生的哪些数据会落库？用户之间的数据怎么隔离？</span><i></i></summary>
+<div class="answer"><div class="cue">运行记录 · 敏感字段 · 分域访问</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>系统记录任务状态、节点耗时、工具调用、证据来源和结果。敏感数据尽量只存受控引用。日志、历史会话和恢复接口都要按租户和用户限制访问。</p></div><div class="pro"><h3>专业详解</h3><p>存输入摘要、节点事件、版本、证据和工具调用元数据、评审及状态变更。敏感 payload 脱敏或外部加密存引用，保留必要时间。读取、缓存、checkpoint 与审计界面都按租户和主体鉴权。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-4"><h2><span>项目问题</span>效果评估与指标口径</h2><details class="question" data-star="1" data-num="55" id="q1-55">
+<summary><span class="number">55<span>★</span></span><span>你的 RAG / Agent 怎么评估？评测集怎么来的、多少条、多久跑一次回归？</span><i></i></summary>
+<div class="answer"><div class="cue">检索命中 · 回答质量 · 任务成功</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我分三层评估。检索看能否找到标准证据，生成看事实和引用是否正确，Agent 看任务是否办成、有没有重复操作。题目来自脱敏咨询、业务边界题和历史错题，每次发布前跑核心集。</p></div><div class="pro"><h3>专业详解</h3><p>评测集按真实咨询、业务边界题和历史错题分层采样，同源问题放在同一数据分组。标注包含用户权限、适用日期、预期动作和标准证据。</p><p>检索看 Hit@K 和证据覆盖，生成看事实支撑与正确拒答，Agent 看任务完成率、重复调用和权限违规。发布前跑固定核心集，按实际周期跑全量回归，报告样本量与版本。</p></div><aside><b>追问　测多少条，多久测一次？</b><p>这得报自己的记录。可以说“核心集【题数】道，每次发布前跑，完整集【题数】道，每【周期】跑一次”。同一个问题的不同说法尽量放在同一组，免得调参时已经见过考题。</p></aside>
+</div></details><details class="question" data-star="1" data-num="56" id="q1-56">
+<summary><span class="number">56<span>★</span></span><span>简历上的准确率、Top-K 命中率、解析准确率分别怎么统计？是单轮还是多轮构造，历史对话进不进评测？</span><i></i></summary>
+<div class="answer"><div class="cue">按题计分 · 按证据计分 · 按字段计分</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>回答准确率按整道题是否通过算，Hit@K 看前 K 条里有没有正确证据，解析则分别统计字段抽对了多少、漏了多少。多轮题只提供当时已有的历史，单轮和多轮分开报告。</p></div><div class="pro"><h3>专业详解</h3><p>题级通过率＝通过题数÷全部评测题数。Hit@K＝前 K 条含至少一个标准证据的题数÷有标准证据的题数。多证据任务另报全部必需证据的覆盖情况。</p><p>字段召回率＝正确字段数÷应提取字段数，精确率＝正确字段数÷实际提取字段数。多轮问题以目标轮为评测单元，仅提供该轮以前可见的历史。</p></div><aside><b>追问　多轮对话怎么算？</b><p>比如上一轮说了去北京，这一轮只问“住三晚呢”，就把当时能看到的历史一起给模型。只评目标轮，单轮和多轮分开报。需要两份证据的题，还要看两份有没有找齐。</p></aside>
+</div></details><details class="question" data-star="0" data-num="57" id="q1-57">
+<summary><span class="number">57<span></span></span><span>召回率、MRR、NDCG 你们实际算了哪些？怎么算的，算不出来的时候怎么办？</span><i></i></summary>
+<div class="answer"><div class="cue">找齐程度 · 首条位置 · 整体排序</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>Recall@K 看相关证据找回多少，MRR 看第一条正确结果排多靠前，NDCG 还考虑不同结果的相关程度。标准证据没标全时，我会明确评测范围，避免把命中率当作完整召回率。</p></div><div class="pro"><h3>专业详解</h3><p>Recall@K 是每题 Top K 里的相关证据数除以金标证据总数，再对题取平均。MRR 平均首条相关排名的倒数，没命中记 0。NDCG 用分级相关性计算折损累积增益再除以理想值。无完备金标时，说明局限，做候选池复标或报告只对标注子集有效的 Hit@K。</p><p>例如标准证据有 4 条，前五返回其中 3 条，Recall@5 为 75%。首条正确证据排第二，这道题的倒数排名为 0.5。跨题取平均才得到 MRR。</p></div>
+</div></details><details class="question" data-star="0" data-num="58" id="q1-58">
+<summary><span class="number">58<span></span></span><span>生成质量怎么评？人工打分、模型裁判还是规则校验？评分一致性怎么保证？</span><i></i></summary>
+<div class="answer"><div class="cue">规则评分 · 人工校准 · 分歧复核</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>引用能否打开、格式是否合法由程序检查。结论是否有依据、条件是否完整由业务人员标注。模型裁判可以扩大评测规模，但要用人工样本校准，关键分歧还得人工复核。</p></div><div class="pro"><h3>专业详解</h3><p>格式、引用存在性、数值计算走规则，事实支撑和完整性用人工金标。模型裁判按固定 rubric 分项打分，抽样与人对齐、盲评且不暴露模型身份。高风险结论由人工裁决，记录一致率和主要分歧。</p><p>我会把评分拆成事实准确、证据支撑、完整性和拒答四个维度，给每个等级配正反例。盲评时打乱答案顺序，减少位置偏差。</p></div>
+</div></details><details class="question" data-star="1" data-num="59" id="q1-59">
+<summary><span class="number">59<span>★</span></span><span>评测集是谁标注的？标准答案和证据怎么定？两个人标不一致怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">标准证据 · 双人标注 · 业务仲裁</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>业务人员负责确认标准结论和适用条款，工程侧保存证据位置与版本。两个人先独立标注，意见不同时先核对时间和部门范围，再由制度负责人裁定，保留分歧原因。</p></div><div class="pro"><h3>专业详解</h3><p>金标由业务人员和工程人员共同维护。业务人员标注可接受结论、适用范围和必要证据，工程人员固定文档版本和证据坐标。</p><p>先独立双标并统计一致率，分歧交由领域负责人仲裁。证据要区分“任选一份即可”和“多份必须齐全”，避免把合理的替代引用判错。</p></div><aside><b>追问　同一道题有两种正确答案呢？</b><p>如果只是说法不同，就列出必须说到的事实。如果两份文件任选一份都能证明，就标成二选一。要两条规定放在一起才成立，就明确两条都要找到。</p></aside>
+</div></details><details class="question" data-star="0" data-num="60" id="q1-60">
+<summary><span class="number">60<span></span></span><span>上线前做过灰度或 A/B 吗？怎么判断效果提升是真实的，而不是样本波动？</span><i></i></summary>
+<div class="answer"><div class="cue">稳定分组 · 观察周期 · 样本波动</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我按用户或租户稳定分组，对比新旧版本。开始前先确定主指标、风险指标和观察周期，再检查两组问题难度和差异的置信区间。流量有限时先做同题对照和小范围试用。</p></div><div class="pro"><h3>专业详解</h3><p>业务量够时按用户或租户稳定随机分组，预先定主指标、护栏、最小可检测差异和观察窗。看差值置信区间、流量构成与多指标影响；量少时用同样本离线配对加小流量灰度，清楚说明证据强度。</p><p>同一用户的多次提问存在相关性。如果以用户随机分组，分析也要考虑用户层的相关性，避免把重复提问当成大量独立样本。</p></div>
+</div></details><details class="question" data-star="0" data-num="61" id="q1-61">
+<summary><span class="number">61<span></span></span><span>改一版 Prompt 或调一次权重，你怎么验证没有引入回归？</span><i></i></summary>
+<div class="answer"><div class="cue">单变量对比 · 退化样本 · 灰度回滚</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>改一次提示词或权重，我会固定其他配置，用同一批题跑新旧两版。除了总分，还要看原来正确、现在答错的题。权限和金额类问题出现退步，就先修复再发布。</p></div><div class="pro"><h3>专业详解</h3><p>固定模型与索引版本，跑新旧配置配对比较。主指标之外设关键子组和安全门槛，逐题审阅好转和退化，过线再灰度。给配置版本和可一键回滚指针。</p></div>
+</div></details><details class="question" data-star="0" data-num="62" id="q1-62">
+<summary><span class="number">62<span></span></span><span>业务侧的主观满意度怎么收集？它和你的技术指标对得上吗，对不上说明什么？</span><i></i></summary>
+<div class="answer"><div class="cue">用户评价 · 真实解决率 · 原因定位</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我把点赞、差评和后续行为放在一起分析。答案正确但用户不满意，可能是等得太久、引用打不开或答非所问。再结合追问和人工接管记录，定位技术指标没覆盖的体验问题。</p></div><div class="pro"><h3>专业详解</h3><p>收集有任务上下文的一键反馈、纠错原因与人工回访，再对照解决率、引文打开率、延迟及不同使用群。如果正确率高但低满意度，检查找资料交互、等待感、答案冗长和报告口径，必要时补新评测项。</p></div>
+</div></details><details class="question" data-star="0" data-num="63" id="q1-63">
+<summary><span class="number">63<span></span></span><span>多智能体系统达到&quot;生产可用&quot;的验收标准是什么？给中国移动这类客户交付时你怎么定验收口径？</span><i></i></summary>
+<div class="answer"><div class="cue">验收场景 · 质量门槛 · 故障演练</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>交付前我和客户确定代表性任务、标准答案、并发条件和延迟口径。除了评估答得对不对，还要演练权限隔离、中断恢复和人工接管，确保异常流程也有可核实的结果。</p></div><div class="pro"><h3>专业详解</h3><p>先和客户签清场景、数据窗、金标出处、允许拒答、P95 并发条件及最高风险回退。用真实角色访问矩阵演练，验证可追溯、重试和运维交接。各业务线按风险定义性能门槛和抽检规则。</p></div>
+</div></details><details class="question" data-star="0" data-num="64" id="q1-64">
+<summary><span class="number">64<span></span></span><span>端到端延迟的 P90/P95 是多少？慢在哪一段，你是怎么定位到具体节点的？</span><i></i></summary>
+<div class="answer"><div class="cue">起止时间 · 分位数 · 慢请求追踪</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>端到端延迟从用户发起算到最后一段返回。P95 表示约 95% 的请求在这个时间内完成。我会抓取慢请求的完整记录，定位排队、检索和生成哪一步拖慢整体。</p></div><div class="pro"><h3>专业详解</h3><p>报【统计窗、样本范围、并发、P90/P95】并定义端到端从接题到最后事件，TTFT 单报。用 trace 看慢请求关键路径，直接找单条高分位样本，不能把各节点 P95 相加。拆分长输入、冷启动、重试与排队。</p><p>例如某慢请求的两路检索并行花了 120 毫秒和 180 毫秒，等待两路完成的阶段约为 180 毫秒加调度开销。排查应沿请求关键路径分析。</p></div>
+</div></details><details class="question" data-star="0" data-num="65" id="q1-65">
+<summary><span class="number">65<span></span></span><span>你们有没有做 BadCase 自动归因和自进化闭环？归因是规则做的还是模型做的，回流到哪？</span><i></i></summary>
+<div class="answer"><div class="cue">自动定位 · 人工确认 · 回流测试</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>有明确记录的错误先用规则定位，例如文档未入库、候选没命中、重排被截掉。语义类问题由模型辅助归类，人确认后加入测试集。修复通过回归和灰度才上线。</p></div><div class="pro"><h3>专业详解</h3><p>trace 保存候选、金标覆盖、重排结果和发布号。规则先判文档未入库、过滤、漏召回和截断，模型辅助归纳生成类错误，人确认高影响样本。回流评测和任务单，经回归灰度再发布。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-5"><h2><span>项目问题</span>线上问题与 BadCase</h2><details class="question" data-star="1" data-num="66" id="q1-66">
+<summary><span class="number">66<span>★</span></span><span>讲一次你亲自定位并修复的线上问题，从现象、排查路径、根因到复盘改进讲完整。</span><i></i></summary>
+<div class="answer"><div class="cue">先止损 → 分路排查 → 统一过滤 → 回归</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>制度更新后，部分员工还能查到旧金额。我先暂停相关回答，再沿请求记录分开查两路候选，发现关键词检索漏了版本限制。修复时统一两路过滤条件，并用文件编号、日常问法和版本切换场景做回归。</p></div><div class="pro"><h3>专业详解</h3><p>示例故障中，用户能在部分编号查询里复现旧金额。先限制受影响制度的自动回答，再用请求编号复查缓存与两路原始候选。关闭缓存后仍能复现，旧版只出现在 BM25 候选中。</p><p>根因是两路构造的版本条件不同。修复后共用过滤逻辑，回源再验版本。回归集覆盖版本切换前后、文件编号、同义问法和历史查询，持续观察旧版误命中率。</p></div><aside><b>追问　为什么只偶尔发生？修完怎么验证？</b><p>带原文件名或制度编号的问法更容易让旧文件排到前面。我把两路的版本条件统一，取原文时再核一次。然后用编号、口语和版本切换前后的问题分别重测，检查旧引用有没有再出现。</p></aside>
+</div></details><details class="question" data-star="0" data-num="67" id="q1-67">
+<summary><span class="number">67<span></span></span><span>模型输出格式偶尔不合法，导致下游解析失败，你们是怎么彻底解决的？</span><i></i></summary>
+<div class="answer"><div class="cue">生成限制 · 分层校验 · 异常处理</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我用结构化输出约束字段和类型，应用端再检查业务取值。缺字段时把具体路径和要求反馈给模型，限制修正次数。输出被截断或模型拒答时单独处理，避免错误进入下一步。</p></div><div class="pro"><h3>专业详解</h3><p>使用严格 schema 或结构化调用，运行时再解析校验业务字段，可修复问题给精确错误并有限重试，失败进入明确状态。监控非法 JSON、schema 错、语义错、模型拒绝和截断这几类。</p></div>
+</div></details><details class="question" data-star="0" data-num="68" id="q1-68">
+<summary><span class="number">68<span></span></span><span>检索召回了过期文档或错误版本，怎么定位是文档管理、索引过滤还是排序环节的问题？</span><i></i></summary>
+<div class="answer"><div class="cue">源目录 · 两路索引 · 缓存排查</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先查新版本是否已经正式发布，再看两路索引和查询条件是否同步。两路结果都正确时继续查缓存、排序和原文读取。过期文档应当在候选阶段排除，避免靠排序碰运气。</p></div><div class="pro"><h3>专业详解</h3><p>比对源目录 active_release、入库完成标记与两路候选 ID。旧版能入候选先查过滤与缓存；正确版本同在却被旧版顶掉，仍需补硬过滤，重排只负责相关性。用构造切换窗口复现，再补双索引一致性检查。</p><p>分别保存过滤前、过滤后和最终交给模型的版本编号。若两路候选都正确，引用却打开旧页，就重点核查链接映射和对象存储版本。</p></div>
+</div></details><details class="question" data-star="0" data-num="69" id="q1-69">
+<summary><span class="number">69<span></span></span><span>模型幻觉导致业务给了错误结论，事后怎么补救，事前怎么防？</span><i></i></summary>
+<div class="answer"><div class="cue">影响范围 · 证据复盘 · 防止复发</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先确认谁收到了错误结论，及时更正并限制受影响的功能。再区分原始资料错误、检索缺失和模型误读。金额等关键字段加程序核对，证据冲突就交给业务确认。</p></div><div class="pro"><h3>专业详解</h3><p>先标记影响范围、撤回或通知责任人，临时限制高风险链路。找事实、证据和应用约束哪步失败。以后确认引用支持结论，对金额或规则编号做校验，对无证据与冲突明确澄清或转人工。</p></div>
+</div></details><details class="question" data-star="0" data-num="70" id="q1-70">
+<summary><span class="number">70<span></span></span><span>同一份材料多次解析结果不一致（画像、字段抽取），怎么保证输出稳定统一？</span><i></i></summary>
+<div class="answer"><div class="cue">固定变量 · 重复测试 · 结果复用</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会固定文件、解析配置、模型和提示版本，统一日期与金额格式，再重复运行定位波动字段。核验过的结果按文件内容和处理版本复用，高风险冲突交人工确认。</p></div><div class="pro"><h3>专业详解</h3><p>锁定模型和提示版本、解析配置和标准化规则，低温配结构化字段与一致性校验。按文件 hash＋模型/解析版本缓存已校验产物。对关键冲突抽字段置信或人工仲裁，用同文件重复跑测稳定率。</p></div>
+</div></details><details class="question" data-star="0" data-num="71" id="q1-71">
+<summary><span class="number">71<span></span></span><span>某个 Agent 响应超过 30 秒没返回，你们怎么做降级和用户提示？</span><i></i></summary>
+<div class="answer"><div class="cue">时间预算 · 进度反馈 · 异步接管</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会给整条请求设总时限，再分配给各节点。快超时时先返回已核实的结果，报告类任务转后台并给任务编号。写入操作如果状态未知，就明确告诉用户还在确认。</p></div><div class="pro"><h3>专业详解</h3><p>入口先通知进度，各节点按全链路 deadline 分配预算。剩余不足时停止非必要步骤，返回已验证证据和未完成项。任务确需更长则转异步并给任务号，结果未知的写操作先查询状态。</p></div>
+</div></details><details class="question" data-star="0" data-num="72" id="q1-72">
+<summary><span class="number">72<span></span></span><span>上游要 10 个镜头、下游只有 7 个可用素材，Agent 怎么处理这种缺口？</span><i></i></summary>
+<div class="answer"><div class="cue">缺口清单 · 可行方案 · 用户确认</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先列出 7 个可用素材和缺少的 3 个镜头，再根据片长、风格和素材授权，提出补拍、调整分镜或合规复用方案。影响最终效果的变更由用户确认后再执行。</p></div><div class="pro"><h3>专业详解</h3><p>产出可用 7 个与缺口清单，给缩减预算、复用素材或补拍候选，检查片长、版权与风格边界。要凑足 10 个由用户确认方案，输出实际能交付的内容和依赖。</p></div>
+</div></details><details class="question" data-star="0" data-num="73" id="q1-73">
+<summary><span class="number">73<span></span></span><span>工具调用成功但落库失败，断点回退会不会重复执行？幂等是怎么保证的？</span><i></i></summary>
+<div class="answer"><div class="cue">业务唯一键 · 查单 · 对账</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>外部工具成功、本地落库失败时，恢复流程可能重复调用。我会在第一次提交前生成稳定的业务编号，恢复后先按编号查结果。确认成功就补记本地状态，结果未知则进入对账。</p></div><div class="pro"><h3>专业详解</h3><p>用稳定业务键调用下游，下游唯一约束或幂等接口返回既有结果。崩溃恢复先查下游，成功就回填本地，不确定标状态后对账。对于不支持幂等的外部系统，需要补偿或人工确认未知结果。</p><p>本地唯一键只能阻止本地重复记账。外部服务也要支持按幂等键去重或按业务编号查询，才能判断上次提交是否已经生效。</p></div>
+</div></details><details class="question" data-star="0" data-num="74" id="q1-74">
+<summary><span class="number">74<span></span></span><span>高并发上传或海量文档批量入库时任务堆积，怎么防止服务雪崩？</span><i></i></summary>
+<div class="answer"><div class="cue">队列隔离 · 限制并发 · 下游背压</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>批量上传后先排队，把解析、向量化和索引写入分开控制并发。按租户限制资源，重复文件先去重。下游处理不过来就降低接收速度，优先保证在线问答可用。</p></div><div class="pro"><h3>专业详解</h3><p>上传、解析、嵌入和索引分队列限速，给每租户并发及存量配额，把交互流量与离线任务隔离。观察最老任务年龄、失败率与积压，启用拒绝或限流。分批提交、hash 去重、下游慢时背压。</p></div>
+</div></details><details class="question" data-star="0" data-num="75" id="q1-75">
+<summary><span class="number">75<span></span></span><span>线上出现路由分发的 BadCase，你怎么快速修复，又怎么保证不影响其他分支？</span><i></i></summary>
+<div class="answer"><div class="cue">复现路由 · 最小修改 · 相邻类别回归</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先还原当时的问题、上下文和路由分支，再修正容易混淆的条件。比如查标准和查进度要一起测。小流量验证其他分支没有明显退步后，再逐步放开。</p></div><div class="pro"><h3>专业详解</h3><p>快速冻结输入、版本和路由 trace，建立复现。用范围清晰的规则或标签修复，跑相邻类别和未修改分支的回归，再小流量灰度。可切回上一版，监控转人工和误路由成本。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-6"><h2><span>项目问题</span>数据、权限与合规落地</h2><details class="question" data-star="1" data-num="76" id="q1-76">
+<summary><span class="number">76<span>★</span></span><span>项目的数据分级分类怎么做的？权限 Scope 怎么划，在哪一层校验（网关、服务、SQL、向量检索）？</span><i></i></summary>
+<div class="answer"><div class="cue">数据分级 → 身份授权 → 全链路校验</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先区分全员资料、部门制度和个人敏感记录，再明确谁能对哪些对象做什么。网关识别身份，服务层校验动作，数据库和检索层限定数据范围，下载和导出前再复核。</p></div><div class="pro"><h3>专业详解</h3><p>访问范围由租户、组织、主体、资源和动作共同决定。网关认证，服务层做对象和操作授权，SQL、向量和关键词检索执行数据范围过滤。</p><p>文档块继承权限，缓存键带权限版本，回源下载和后台任务重新校验。用跨部门、跨租户、员工调岗和旧链接访问等用例检查是否泄露正文或元数据。</p></div><aside><b>追问　员工调部门了，旧缓存怎么办？</b><p>权限变动时更新权限版本，让旧缓存失效。即使旧链接还在，下载时也按现在的身份验。测试时我会用两个部门的账号搜同一个文件，看能不能跨部门看到标题、摘要或原文。</p></aside>
+</div></details><details class="question" data-star="0" data-num="77" id="q1-77">
+<summary><span class="number">77<span></span></span><span>怎么防止 Agent 越权、或者把整表数据批量导出外发？一共做了几道防线？</span><i></i></summary>
+<div class="answer"><div class="cue">最小授权 · 批量限制 · 对外审批</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会把查询、批量导出和对外发送拆成不同权限。后台限制数据范围和数量，敏感外发需要确认接收人及内容。操作完成后保留审计记录，便于追查。</p></div><div class="pro"><h3>专业详解</h3><p>工具区分读/写和小量/批量，最小授权、行数和速率门槛。敏感目标和对外收件人由确定性策略验证，大批量外发先审批并记录可回放的动作摘要。SQL 和底层数据接口继续独立限制。</p></div>
+</div></details><details class="question" data-star="0" data-num="78" id="q1-78">
+<summary><span class="number">78<span></span></span><span>金融/医疗这类强合规场景，监管要求怎么落到技术方案里？可追溯性具体怎么实现？</span><i></i></summary>
+<div class="answer"><div class="cue">合规要求 · 技术控制 · 审计记录</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先由客户确认数据使用范围、保存期限和审批条件，再转成能测试的系统规则。抽查任意一条结果，都能追溯当时的操作者、数据版本、策略版本和复核记录。</p></div><div class="pro"><h3>专业详解</h3><p>与客户合规负责人把适用政策转成可测试控制项，定义是否允许出域、最小保留、谁可操作和何时需人工确认。审计含身份、时点、证据版本、策略版本和结果，审计数据也要权限隔离与留存控制。以具体业务与法域的已确认要求为准。</p></div>
+</div></details><details class="question" data-star="0" data-num="79" id="q1-79">
+<summary><span class="number">79<span></span></span><span>客户数据放在你们这边，保密性怎么保证？私有化交付时数据边界在哪？</span><i></i></summary>
+<div class="answer"><div class="cue">数据流向 · 密钥管理 · 运维授权</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>私有化交付时，我会逐项确认原件、模型请求、日志和备份存在哪里，哪些信息允许出域。密钥归属和临时运维权限提前约定，交接后按约定回收账号。</p></div><div class="pro"><h3>专业详解</h3><p>逐项画数据流，经确认的数据范围才能进入模型、对象存储、备份和运维面。私有化部署中明确密钥归属、供应商访问、监控上报与升级方式。制度化管理临时账号，退场按约撤权和处理副本。</p></div>
+</div></details><details class="question" data-star="0" data-num="80" id="q1-80">
+<summary><span class="number">80<span></span></span><span>敏感信息进模型之前怎么脱敏？日志和链路追踪里怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">数据最小化 · 脱敏替换 · 日志控制</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>进入模型前删除无关个人信息，需要保留关联的用代号替换。还原映射只保存在授权的业务系统里。普通日志记录请求编号、耗时和错误类型，排查时优先用脱敏样本。</p></div><div class="pro"><h3>专业详解</h3><p>先按字段及内容识别敏感项，按任务需要删除、掩码或令牌化，映射仅存受权边界。日志默认留 IDs、版本及耗时，有授权的故障抽样独立加密、限期访问。检测漏脱和过脱分别回归。</p></div>
+</div></details><details class="question" data-star="0" data-num="81" id="q1-81">
+<summary><span class="number">81<span></span></span><span>多租户 SaaS 下，数据库、向量库、缓存三处的租户隔离分别怎么做？</span><i></i></summary>
+<div class="answer"><div class="cue">数据库隔离 · 检索隔离 · 缓存隔离</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>数据库查询绑定租户编号，向量检索按租户分区或强制过滤，缓存键也要包含租户和权限范围。上线前用两个租户的同名文件交叉测试，连引用和下载一起检查。</p></div><div class="pro"><h3>专业详解</h3><p>SQL 每条记录绑定 tenant_id，使用作用域或隔离 schema；向量库采用独立集合或强制租户过滤并回源复核；缓存 key 带租户、用户或权限版本，敏感租户可分池。对运维、备份和跨租户共享单独验收。</p></div>
+</div></details><details class="question" data-star="0" data-num="82" id="q1-82">
+<summary><span class="number">82<span></span></span><span>高风险场景怎么识别并强制转人工？转人工时带哪些上下文给人工？</span><i></i></summary>
+<div class="answer"><div class="cue">风险识别 · 强制暂停 · 人工交接</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>对高影响操作、证据冲突和超出授权的请求，我会让程序暂停自动执行。人工收到任务摘要、关键依据、已完成步骤和待确认事项，处理结果再写回任务记录。</p></div><div class="pro"><h3>专业详解</h3><p>规则识别高影响动作、金额阈值、敏感意图、冲突与缺证据，模型信号辅助。转人工带任务摘要、已验证证据、缺口、请求人作用域和建议动作，按最小必要披露。人工结果回写审计。</p></div>
+</div></details><details class="question" data-star="0" data-num="83" id="q1-83">
+<summary><span class="number">83<span></span></span><span>图片/视频生成这类能力怎么防违规内容？用户用变体话术绕过怎么防？</span><i></i></summary>
+<div class="answer"><div class="cue">输入审核 · 输出检查 · 人工复核</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>生成前检查用户意图和参考素材，生成后再检查图片、视频关键帧和字幕。边界样本进入复核，误拦和漏检案例分别加入测试集，验证策略更新是否有效。</p></div><div class="pro"><h3>专业详解</h3><p>输入做意图、图像内容与必要的变体归一化识别，生成结果按图像/视频关键帧及文字再次检测。边界样本触发人工或拒绝发放，对策略版本做回归，记录误拦和漏拦。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-7"><h2><span>项目问题</span>交付、协作与需求拆解</h2><details class="question" data-star="1" data-num="84" id="q1-84">
+<summary><span class="number">84<span>★</span></span><span>客户说&quot;想用 AI 做风险排查&quot;这种模糊需求，你怎么拆成可落地、可验收的场景？</span><i></i></summary>
+<div class="answer"><div class="cue">具体样例 → 风险定义 → 验收指标</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会先请客户拿一份实际材料，演示现在怎么排查风险。再明确要找哪些问题、谁能定性、漏报和误报各有什么代价。第一版先选能标注的场景，用召回率、误报量和复核时间验收。</p></div><div class="pro"><h3>专业详解</h3><p>以合同审查为例，我先把目标拆为缺失条款、金额不一致和模板例外，分别确认输入来源、证据位置、风险等级及人工复核人。</p><p>评测时以风险点为单位统计召回率与精确率，以合同为单位比较审核时间。明确哪些风险只做提示、哪些需要强制复核，再按高风险漏检的代价制定验收条件。</p></div><aside><b>追问　怎么约定做到什么程度算合格？</b><p>让业务先标一批合同。假设里面有 20 处真实问题，系统找对 18 处，召回率就是 90%。还要看误报多少、审核员少花多少时间。是否正式认定风险，由约定的负责人决定。</p></aside>
+</div></details><details class="question" data-star="1" data-num="85" id="q1-85">
+<summary><span class="number">85<span>★</span></span><span>从接到需求到上线，你个人的完整工作流是什么？需求、设计、开发、测试各阶段你分别做什么？</span><i></i></summary>
+<div class="answer"><div class="cue">需求确认 → 技术设计 → 回归上线</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我从一条真实用户任务开始，先和业务约定成功标准，再设计数据来源、权限和失败处理。开发先打通主流程，再补异常和评测。上线前跑回归与压测，试点后根据反馈逐步放量。</p></div><div class="pro"><h3>专业详解</h3><p>需求阶段用真实样本和反例固化验收条件。设计阶段确定数据流、权限、异常分支和回滚方案。开发阶段先交付可运行的最短流程，再补故障路径。</p><p>测试同时覆盖功能、离线效果、并发与权限。上线时绑定代码、提示词和索引版本，小范围验证后放量，再把失败样本纳入下一轮回归。</p></div><aside><b>追问　你个人交付了什么？</b><p>拿制度助手来说，我会带着三样东西讲，一份接口约定、一套带标准证据的测试题、一条从问题到引用都能查回去的记录。面试时挑自己确实做过的展开。</p></aside>
+</div></details><details class="question" data-star="0" data-num="86" id="q1-86">
+<summary><span class="number">86<span></span></span><span>甲方提了不合理或技术上做不到的需求，你怎么沟通？举一个真实案例。</span><i></i></summary>
+<div class="answer"><div class="cue">确认目标 · 样本证明 · 替代方案</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>客户要求扫描件全部自动识别准确时，我会先拿模糊样本演示错误，问清哪些字段影响最大。再把方案改成清晰材料自动录入、低置信金额人工复核，同时验收错误率和复核工作量。</p></div><div class="pro"><h3>专业详解</h3><p>先复述目标和用户真正需要的动作，用样例展示达不到的场景与误判代价，再给可验收的小范围替代和时间。示例客户要求所有扫描制度自动准确入库，可演示低质页失真后改成高置信自动、低置信复核。面试换成真实沟通。</p><p>例如让审核人员按字段标注原始扫描件，同时记录转人工比例与高风险字段漏错数。用这两项结果共同确定哪些材料可以自动通过。</p></div>
+</div></details><details class="question" data-star="0" data-num="87" id="q1-87">
+<summary><span class="number">87<span></span></span><span>需求冻结后又要加需求，你怎么处理？需要知会哪些角色，怎么留痕？</span><i></i></summary>
+<div class="answer"><div class="cue">变更影响 · 范围取舍 · 记录确认</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>需求冻结后有新增功能，我会列出它对开发、测试、权限和交付日期的影响。由业务、产品和交付团队确认是替换原有功能还是放到下一期，再更新验收清单和排期。</p></div><div class="pro"><h3>专业详解</h3><p>做需求变更记录，列价值、依赖、成本、验收与现有范围影响。通知业务、产品、开发、测试和交付责任人，批准后同步范围、时间表和回归。紧急需求可用受控功能开关单独交付。</p></div>
+</div></details><details class="question" data-star="0" data-num="88" id="q1-88">
+<summary><span class="number">88<span></span></span><span>项目临近交付但开发说做不完，你怎么排优先级、砍范围？</span><i></i></summary>
+<div class="answer"><div class="cue">核心验收 · 延期范围 · 补交计划</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先保住客户必须走通的核心流程和权限要求。把可以独立延期的功能列出来，说明影响、临时替代方案和补交日期，再与客户确认本次验收范围。</p></div><div class="pro"><h3>专业详解</h3><p>按验收必需、数据权限和核心链路先保，剔除影响小且独立的增量项。列延期后果、替代流程、承诺窗口和负责人，让业务明确接受。冻结改动期以稳定性验证为主。</p></div>
+</div></details><details class="question" data-star="0" data-num="89" id="q1-89">
+<summary><span class="number">89<span></span></span><span>和产品、业务、算法、前端跨团队协作时，最大的摩擦点在哪，你怎么解决的？</span><i></i></summary>
+<div class="answer"><div class="cue">统一定义 · 请求对照 · 形成验收</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>跨团队容易出现同一指标口径不同。比如有人把进度提示算作首字，有人按模型首次输出算。我会用同一条请求核对各个时间点，统一按用户看到第一段有效答案的时刻统计。</p></div><div class="pro"><h3>专业详解</h3><p>选一个真实接口或口径争议。例如前端把首个状态事件当首 token，线上指标虚快。共同定义事件协议和统计时点，加 trace 和合同测试，再统一看板。说清你推动了哪一项改动。</p></div>
+</div></details><details class="question" data-star="0" data-num="90" id="q1-90">
+<summary><span class="number">90<span></span></span><span>你怎么把业务 SOP 提炼成 Agent 能执行的流程？举一个你实际做过的例子。</span><i></i></summary>
+<div class="answer"><div class="cue">还原流程 · 区分判断 · 定义出口</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先让业务人员演示完整流程，再逐步写清输入、判断条件、动作和结束标准。比如报销查询，程序核对身份与日期，模型理解问题并解释条款，遇到制度冲突转给财务。</p></div><div class="pro"><h3>专业详解</h3><p>用业务样例把 SOP 拆为条件、决策、动作、人工复核和退出。固定约束做校验器，非结构化步骤交模型，工具接口化并用正反例回归。示例报销先查人、时间和版本，再列证据、最后解释或移交。</p><p>我会把步骤整理成状态表，明确每一步的输入、权限、工具、成功条件、失败去向和退出条件，再用正常、缺字段和冲突三组任务重放。</p></div>
+</div></details><details class="question" data-star="0" data-num="91" id="q1-91">
+<summary><span class="number">91<span></span></span><span>驻场/交付型项目里，部署、培训、验收分别怎么做？验收后你们还有权限访问数据吗？</span><i></i></summary>
+<div class="answer"><div class="cue">部署验证 · 用户培训 · 权限交接</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>交付前核对网络和账号，部署后演练正常流程与故障回退。培训时让客户自己完成一次提问、查证和反馈。验收后按双方约定移交运维，撤销到期的临时权限。</p></div><div class="pro"><h3>专业详解</h3><p>部署前确认网络、机器、数据和运维责任，离线包验证与回滚演练。培训含典型问法、拒答与反馈。按签署口径交验收报告，交接值班和手册。验收后只按合同和客户授权访问，临时账号到期撤权。</p></div>
+</div></details><details class="question" data-star="0" data-num="92" id="q1-92">
+<summary><span class="number">92<span></span></span><span>你有没有把项目经验沉淀成文档、Skill 或可复用组件？别人接手能直接跑起来吗？</span><i></i></summary>
+<div class="answer"><div class="cue">可复用组件 · 操作手册 · 独立复现</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我把通用检索逻辑封装成组件，把重复业务步骤整理成 Skill，再附上配置模板、脱敏样例和测试方法。让新人独立跑通一条任务，验证交接资料是否够用。</p></div><div class="pro"><h3>专业详解</h3><p>沉淀架构图、契约、环境模板、脱敏样例、回归与排障手册。将稳定节点抽公共组件，将业务 SOP 抽 Skill，给版本和负责人。用新人从空环境跑一条样例验证可接手。</p></div>
+</div></details></section>
+<section data-type="1" id="s1-8"><h2><span>项目问题</span>场景化设计题</h2><details class="question" data-star="0" data-num="93" id="q1-93">
+<summary><span class="number">93<span></span></span><span>如果要给一个拥有 20 家门店的集团从零搭一套 AI 应用，你会从哪一步开始、先后顺序是什么？</span><i></i></summary>
+<div class="answer"><div class="cue">高频场景 · 代表门店 · 分批推广</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我先找 20 家门店共同的高频问题，比如促销规则查询。明确总部和门店各自维护哪些资料，选两家情况不同的店试点。验证咨询量、解决率和跨店权限后，再分批推广。</p></div><div class="pro"><h3>专业详解</h3><p>先盘点 20 店共性的咨询或流程痛点、系统权限和数据质量，选总部和两类有代表性的门店做试点。先共用知识目录与门店作用域，再做制度自助或运营问答。验收吞吐和每店分布，逐批推广并保留人工通道。</p></div>
+</div></details><details class="question" data-star="0" data-num="94" id="q1-94">
+<summary><span class="number">94<span></span></span><span>设计一个货运调度 Agent：手上有一个运价预测模型和一个成交概率模型，你怎么让它们协同完成一次报价？</span><i></i></summary>
+<div class="answer"><div class="cue">运价预测 · 成交概率 · 预期收益</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先确认线路、车辆、实际成本和利润底线。围绕预测运价生成几个候选报价，用成交模型估算每个价格的成交概率，再按预计利润乘成交概率比较。超出正常范围的报价交人工确认。</p></div><div class="pro"><h3>专业详解</h3><p>输入线路、时效、载重等，两个模型并行提供成本/运价预测与给定价格的成交概率。生成政策允许的候选价，在利润下限、容量和服务约束下用预期贡献（报价减预计成本）×成交概率排序。异常值、低置信和大额报价转人工；回测观察利润和成交率。</p><p>若两个报价扣除成本后分别剩 200 元和 300 元，成交概率为 80% 和 45%，对应单次预期贡献是 160 元和 135 元。比较成立的前提是成本口径一致，概率在相应报价区间有可靠校准。</p></div>
+</div></details><details class="question" data-star="0" data-num="95" id="q1-95">
+<summary><span class="number">95<span></span></span><span>设计一个&quot;告警识别 → 根因分析 → 自动派单&quot;的 Agent 闭环，关键节点和兜底怎么设计？</span><i></i></summary>
+<div class="answer"><div class="cue">告警合并 · 根因证据 · 幂等派单</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先按设备、服务和时间合并重复告警，再结合监控、变更记录和依赖关系分析原因。责任人明确时按事件编号派单，证据不足转人工。处理完成后核对实际根因，修正判断规则。</p></div><div class="pro"><h3>专业详解</h3><p>告警规范化并按时间、资产合并，查指标、变更和拓扑，输出根因假设与证据。规则确认严重度、影响范围、接单人；低风险走幂等派单、证据冲突转人工。记录关联 ID 并可撤销误单，回访最终根因。</p></div>
+</div></details><details class="question" data-star="0" data-num="96" id="q1-96">
+<summary><span class="number">96<span></span></span><span>给一个电力客户用 MCP 接入数据，你会怎么设计方案？权限、实时性、断线怎么处理？</span><i></i></summary>
+<div class="answer"><div class="cue">授权范围 · 数据时效 · 断线处理</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>先确认允许查询的指标、网络边界和更新频率。通过 MCP 暴露只读接口，每次返回指标和采样时间。断线后退避重连，超过时效的数据明确标注，避免被误当成实时值。</p></div><div class="pro"><h3>专业详解</h3><p>先问客户可暴露哪些只读数据、时效和网络分区。边界内 MCP server 暴露最小粒度的指标及历史查询，身份绑定受众和范围。高频实时流走已有数据通道，MCP 提供查询视图和 freshness。断线退避，超时标陈旧与采样时间，控制系统写入走既有独立流程。</p></div>
+</div></details><details class="question" data-star="0" data-num="97" id="q1-97">
+<summary><span class="number">97<span></span></span><span>做一个面向内部研发的数字员工，核心要解决什么问题，边界划在哪里？</span><i></i></summary>
+<div class="answer"><div class="cue">研发痛点 · 权限继承 · 操作边界</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会先做文档查询、工单归纳和构建失败分析，让研发人员更快找到有出处的解决办法。读取资料时继承原有权限，生产发布和权限调整继续走审批流程。</p></div><div class="pro"><h3>专业详解</h3><p>优先做内部文档与工单知识查找、构建状态总结和可追溯诊断。读源码、工单和文档尊重仓库权限，生成建议可审核。上线发布、权限变更、密钥读取和生产写操作交已有授权工作流。</p></div>
+</div></details><details class="question" data-star="0" data-num="98" id="q1-98">
+<summary><span class="number">98<span></span></span><span>如果要把你现在这套系统打包成 Skill 给别的团队复用，你会怎么拆、怎么保证别人用得对？</span><i></i></summary>
+<div class="answer"><div class="cue">使用条件 · 输入输出 · 验收样例</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会把适用场景、必填参数、工具依赖和检查步骤写进 Skill，配一份可复现的示例。团队各自维护环境配置和权限，再用另一团队的资料跑回归，确认能独立复用。</p></div><div class="pro"><h3>专业详解</h3><p>将流程拆成领域规则、步骤说明、输入输出契约、工具依赖和样例。Skill 正文规范何时使用、缺信息处理、验证步骤，附小型可运行示例。环境和权限用配置与宿主校验，版本化并用其他团队的数据回归。</p></div>
+</div></details><details class="question" data-star="0" data-num="99" id="q1-99">
+<summary><span class="number">99<span></span></span><span>让你从零设计一个企业级 AI 知识库平台，架构怎么搭？多行业适配怎么做？</span><i></i></summary>
+<div class="answer"><div class="cue">资料治理 · 在线问答 · 评测运维</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>企业知识库我分三层建设。入库层负责解析、版本和权限，在线层负责检索、生成和引用，运营层负责评测、反馈和追溯。换行业时优先替换数据接口、术语表和业务规则。</p></div><div class="pro"><h3>专业详解</h3><p>离线提供接入、解析、发布目录与 ACL，在线提供授权检索、Rerank、模型网关、引用与审计，评测独立管理样本和版本。行业适配主要来自术语、连接器、权限模型和风险策略，核心契约共用，逐行业校准召回和验收。</p><p>平台层统一文档版本、租户权限、证据格式和评测接口。行业层独立配置术语、切片策略、工具和合规要求，索引变更通过新旧版本切换完成。</p></div>
+</div></details><details class="question" data-star="0" data-num="100" id="q1-100">
+<summary><span class="number">100<span></span></span><span>哪些场景你认为不该交给 AI？你的判断标准是什么，怎么跟客户解释？</span><i></i></summary>
+<div class="answer"><div class="cue">错误代价 · 可验证性 · 可撤回性</div>
+<div class="switch" role="group" aria-label="答案版本"><button data-view="short" aria-pressed="true">面试答法</button><button data-view="pro" aria-pressed="false">专业详解</button></div>
+<div class="short"><p>我会看错误后果有多大、结果能否核实、操作能否撤回。像大额付款，AI 可以核对材料并列出疑点，最终审批和执行由授权人员及业务系统完成。这样能明确效率收益和责任边界。</p></div><div class="pro"><h3>专业详解</h3><p>严重后果、行为不可逆且难验证，或者数据缺失、权限不清的任务，不交给 AI 独立决定或执行。用风险、可验证性、错误容忍和回滚成本解释。按场景可让 AI 辅助收集证据或填表，再由规则或负责人确认。</p></div>
+</div></details></section></main>
+<div id="nothing" hidden><p>没有符合这些条件的题目</p><button id="clear">清空筛选</button></div>
+<button id="up" hidden aria-label="回到顶部">↑</button>
+<script>
+const by=id=>document.getElementById(id);
+const sections=Array.from(document.querySelectorAll('section'));
+const tabs=Array.from(document.querySelectorAll('[data-mode]'));
+const normal=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const bank=Array.from(document.querySelectorAll('.question')).map(el=>{
+  const group=el.closest('section');
+  return {el,group,kind:group.dataset.type,number:Number(el.dataset.num),star:el.dataset.star,
+    text:normal(group.querySelector('h2').textContent+el.querySelector('summary span:nth-child(2)').textContent+
+    Array.from(el.querySelectorAll('.cue,.short,.pro,aside')).map(x=>x.textContent).join(' '))};
+});
+let mode='all',visible=[],recalling=false,scale=0;
+const rating=by('rating'),search=by('search'),chapter=by('chapter');
+function chapters(){
+  chapter.length=1;
+  for(const g of sections){
+    if(mode!=='all'&&g.dataset.type!==mode)continue;
+    chapter.add(new Option(g.querySelector('h2').lastChild.textContent,g.id));
+  }
+}
+function updateExpand(){
+  by('expand').textContent=visible.every(x=>x.el.open)?'全部收起':'全部展开';
+}
+function showView(el,view,show=true){
+  el.classList.toggle('expert',view==='pro');
+  el.classList.toggle('revealed',show);
+  for(const btn of el.querySelectorAll('[data-view]')){
+    btn.setAttribute('aria-pressed',String(show&&btn.dataset.view===view));
+    btn.textContent=(show?'':'查看')+(btn.dataset.view==='short'?'面试答法':'专业详解');
+  }
+}
+function apply(reset=true){
+  const terms=search.value.trim().normalize('NFKC').toLowerCase().split(/\s+/);
+  const matches=bank.filter(q=>{
+    if(mode!=='all'&&q.kind!==mode)return false;
+    if(chapter.value&&q.group.id!==chapter.value)return false;
+    return terms.every(t=>{
+      const n=t.match(/^(?:第|#)?(\d{1,3})(?:题)?$/);
+      if(n&&+n[1]>=1&&+n[1]<=100)return q.number===+n[1];
+      return q.text.includes(t);
+    });
+  });
+  const marked=matches.filter(q=>q.star==='1').length;
+  ['全部题目','★ 星标','☆ 非星标'].forEach((label,i)=>{
+    rating.options[i].textContent=label+'  '+[matches.length,marked,matches.length-marked][i];
+  });
+  by('mark').textContent=rating.value==='0'?'☆':'★';
+  by('ratingLabel').textContent=rating.value==='0'?'非星标':rating.value==='1'?'仅星标':'星标';
+  rating.parentElement.classList.toggle('active',rating.value!=='all');
+  visible=matches.filter(q=>rating.value==='all'||q.star===rating.value);
+  const current=new Set(visible);
+  const groups=new Set(visible.map(q=>q.group));
+  for(const q of bank)q.el.hidden=!current.has(q);
+  for(const g of sections)g.hidden=!groups.has(g);
+  for(const btn of tabs)btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode));
+  by('total').textContent=rating.value==='all'?visible.length+' 题 · '+marked+' 星标':(rating.value==='1'?'星标':'非星标')+' · '+visible.length+' 题';
+  by('nothing').hidden=!!visible.length;
+  by('expand').hidden=by('recall').hidden=!visible.length;
+  const firstProject=visible.find(q=>q.kind==='1');
+  by('note').hidden=!firstProject;
+  if(firstProject)firstProject.group.before(by('note'));
+  if(reset){
+    if(!recalling&&visible.length&&!visible.some(q=>q.el.open))visible[0].el.open=true;
+    window.scrollTo(0,0);
+  }
+  updateExpand();
+}
+tabs.forEach(btn=>btn.onclick=()=>{mode=btn.dataset.mode;chapters();apply()});
+search.oninput=()=>apply();
+chapter.onchange=rating.onchange=()=>apply();
+by('clear').onclick=()=>{mode='all';search.value='';rating.value='all';chapters();apply()};
+by('expand').onclick=()=>{
+  const target=!visible.every(q=>q.el.open);
+  for(const q of visible)q.el.open=target;
+  updateExpand();
+};
+by('recall').onclick=()=>{
+  recalling=!recalling;
+  by('recall').setAttribute('aria-pressed',String(recalling));
+  by('recall').textContent=recalling?'恢复答案':'只看关键词';
+  for(const {el} of bank){
+    el.classList.toggle('recite',recalling);
+    showView(el,'short',!recalling);
+    el.open=recalling;
+  }
+  if(!recalling&&visible.length)visible[0].el.open=true;
+  updateExpand();
+};
+document.querySelector('main').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-view]');
+  if(!btn)return;
+  const el=btn.closest('details');
+  showView(el,btn.dataset.view);
+});
+document.addEventListener('toggle',e=>{if(e.target.matches('.question'))updateExpand()},true);
+by('font').onclick=()=>{scale=(scale+1)%3;document.documentElement.style.setProperty('--size',[17,19,21][scale]+'px')};
+by('up').onclick=()=>window.scrollTo(0,0);
+window.addEventListener('scroll',()=>by('up').hidden=scrollY<500,{passive:true});
+chapters();
+bank[0].el.open=true;
+apply(false);
+document.body.classList.add('ready');
+</script>
+</body>
+</html>
